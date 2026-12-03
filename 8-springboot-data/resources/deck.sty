@@ -1,0 +1,190 @@
+% Macros y estilos propios de la presentacion de Spring Data:
+% resaltado de codigo Java y .properties (listings), diapositivas de seccion,
+% vinetas de la plantilla original, tablas y enlaces. El tema compartido esta
+% en beamerthemeUTN.sty.
+\ProvidesPackage{deck}[2026/12/02 Macros de la presentacion de Spring Data]
+
+\RequirePackage{array}
+\RequirePackage{colortbl}
+\RequirePackage{listings}
+\RequirePackage[normalem]{ulem}
+\usetikzlibrary{arrows.meta}
+
+% --- Colores ----------------------------------------------------------------
+\definecolor{utnOrange}{HTML}{F16528}
+\definecolor{ptGray}{HTML}{666666}      % texto secundario (dk2 de la plantilla)
+\definecolor{ptRed}{HTML}{E50000}
+\definecolor{ptCallout}{HTML}{0070C0}
+\definecolor{ptFrame}{HTML}{93C47D}     % recuadro verde claro
+
+% El texto original ya trae comillas y guiones tipograficos: se usa la familia sin
+% ligaduras TeX (\utnplain) como fuente por defecto, para que " ' ` -- y << se
+% muestren tal cual (la del tema aplica ligaduras TeX).
+\makeatletter
+\begingroup\utnplain\xdef\utn@plainfam{\f@family}\endgroup
+\renewcommand{\sfdefault}{\utn@plainfam}
+\renewcommand{\rmdefault}{\utn@plainfam}
+\makeatother
+
+% Codigo en linea: DejaVu Sans Mono es mas ancha que Consolas, se reduce un poco
+\renewcommand{\code}[1]{{\ttfamily\addfontfeature{Scale=0.83}#1}}
+% Sin cortes de palabra (el texto original no los tiene)
+\hyphenpenalty=10000 \exhyphenpenalty=10000
+
+% Enlace subrayado: \enlace{url}{texto}
+\newcommand{\enlace}[2]{\href{#1}{\ULdepth=0.16em\uline{#2}}}
+% Enlace que muestra la URL y puede cortarse en cualquier caracter, como en el
+% original: \enlacelargo{url}  (un # se escribe \#)
+\ExplSyntaxOn
+\tl_new:N \l__deck_url_tl
+\NewDocumentCommand{\enlacelargo}{m}{
+  \tl_clear:N \l__deck_url_tl
+  \tl_map_inline:nn {#1} { \tl_put_right:Nn \l__deck_url_tl { ##1 \allowbreak } }
+  \href{#1}{ \ULdepth=0.16em \exp_args:NV \uline \l__deck_url_tl }
+}
+\ExplSyntaxOff
+
+% Flechas y simbolos (Roboto no los incluye)
+\newfontfamily\utnsymbols{DejaVu Sans}
+\newcommand{\flecha}{{\utnsymbols\char"2192}}
+
+% --- Listas ---------------------------------------------------------------------
+% Sin separacion extra entre items (Beamer agrega 3pt en \@listi); el espacio
+% entre lineas lo da el interlineado de cada diapositiva.
+\makeatletter
+\def\@listi{\leftmargin\leftmargini \topsep 3\p@ \parsep\z@ \itemsep\z@}
+\let\@listI\@listi
+\def\@listii{\leftmargin\leftmarginii \topsep\z@ \parsep\z@ \itemsep\z@}
+\makeatother
+\setlength{\labelsep}{8pt}
+
+% --- Vinetas de la plantilla original ----------------------------------------
+% Por defecto: circulo lleno y circulo vacio (como en la plantilla).
+\setbeamertemplate{itemize item}{\scalebox{1.3}{$\bullet$}}
+\setbeamertemplate{itemize subitem}{\scalebox{1.1}{$\circ$}}
+% Flecha y rombo (\vinetasflecha) o guiones (\vinetasguion), dentro de un grupo
+\newcommand{\vinetasflecha}{%
+  \setbeamertemplate{itemize item}{{\utnsymbols\char"2794}}%
+  \setbeamertemplate{itemize subitem}{{\utnsymbols\scalebox{0.85}{\char"25C6}}}}
+\newcommand{\vinetasguion}{%
+  \setbeamertemplate{itemize item}{-}%
+  \setbeamertemplate{itemize subitem}{-}}
+
+% --- Diapositivas de seccion (fondo azul oscuro) ------------------------------
+% \begin{utnfondo} ... \end{utnfondo}: diapositiva sin cabecera con fondo azul
+\newenvironment{utnfondo}
+  {\begingroup\setbeamercolor{background canvas}{bg=utnNavy}\begin{frame}[plain]}
+  {\end{frame}\endgroup}
+
+% Titulo grande en Merriweather (ancla en la linea base)
+\newcommand{\utntitulo}[4][white]{% [color]{x}{y}{texto}
+  \utnnote[anchor=base west,text=#1,font=\utnserif\fontsize{51}{56}\selectfont]{#2}{#3}{#4}}
+\newcommand{\utnsubtitulo}[3]{% {x}{y}{texto}
+  \utnnote[anchor=west,text=utnOrange,font=\fontsize{15.2}{18}\selectfont]{#1}{#2}{#3}}
+
+% --- Codigo -------------------------------------------------------------------
+% Java con los colores de VS Code (tema claro)
+\lstdefinelanguage{JavaVS}{
+  sensitive=true,
+  morekeywords=[1]{public,private,class,interface,extends,long,void},
+  morekeywords=[2]{Entity,Data,NoArgsConstructor,AllArgsConstructor,Builder,Id,
+    GeneratedValue,OneToMany,ManyToOne,JoinColumn,Repository,Query,Param,
+    Long,String,List,Optional,Book,Publisher,BookRepository,JpaRepository},
+  morekeywords=[3]{strategy,mappedBy,cascade},
+  morestring=[b]",
+  morecomment=[l]{//},
+}
+% Archivo .properties: clave=valor (valor en rojo) y comentarios con #
+\definecolor{propValor}{HTML}{A31515}
+\lstdefinelanguage{Properties}{
+  sensitive=true,
+  morecomment=[l]{\#},
+  moredelim=[l][\color{propValor}]{=},
+}
+
+\lstset{showstringspaces=false,columns=fixed,keepspaces=true,
+  tabsize=4,aboveskip=0pt,belowskip=0pt,xleftmargin=0pt,resetmargins=true,
+  upquote=true,extendedchars=true}
+
+\lstdefinestyle{java}{language=JavaVS,
+  basicstyle=\color[HTML]{3B3B3B},
+  identifierstyle=\color[HTML]{001080},
+  keywordstyle=[1]\color[HTML]{0000FF},
+  keywordstyle=[2]\color[HTML]{267F99},
+  keywordstyle=[3]\color[HTML]{3B3B3B},
+  stringstyle=\color[HTML]{A31515},
+  commentstyle=\color[HTML]{008000},
+  emph={findByTitle,findByAuthorAndPublisherName,findTop3ByOrderByIdDesc,
+    findByAuthorAndPublisher,countByPublisherName},
+  emphstyle=\color[HTML]{795E26},
+  literate=*{(}{{\textcolor[HTML]{319331}{(}}}1 {)}{{\textcolor[HTML]{319331}{)}}}1
+            {\{}{{\textcolor[HTML]{0431FA}{\{}}}1 {\}}{{\textcolor[HTML]{0431FA}{\}}}}1,
+  numbers=left,numberstyle=\color[HTML]{6E7681}}
+
+\lstdefinestyle{properties}{language=Properties,
+  basicstyle=\color[HTML]{3B3B3B},
+  commentstyle=\color[HTML]{008000},
+  numbers=left,numberstyle=\color[HTML]{6E7681}}
+
+% \utncode[claves]{archivo}  -- bloque de codigo posicionado con fracciones de la
+% diapositiva (x, y, w, h) y medidas en puntos (letra, interlineado, margenes).
+% Claves: style, x, y, w, h, bg (HTML), fs, lh, padx, pady, num (distancia desde el
+% borde izquierdo hasta el borde derecho de los numeros de linea), first, border
+% (color del marco; vacio = sin marco).
+\pgfkeys{/utncode/.cd,
+  style/.store in=\ucStyle, x/.store in=\ucX, y/.store in=\ucY,
+  w/.store in=\ucW, h/.store in=\ucH, bg/.store in=\ucBg,
+  fs/.store in=\ucFS, lh/.store in=\ucLH,
+  padx/.store in=\ucPadX, pady/.store in=\ucPadY,
+  num/.store in=\ucNum, first/.store in=\ucFirst,
+  border/.store in=\ucBorder}
+\newcommand{\utncode}[2][]{%
+  \begingroup
+  \pgfkeys{/utncode/.cd,first=1,num=0,bg=FFFFFF,border=,#1}%
+  \definecolor{ucbg}{HTML}{\ucBg}%
+  \begin{tikzpicture}[remember picture,overlay]
+    \fill[ucbg] ($(current page.north west)+(\ucX\paperwidth,-\ucY\paperheight)$)
+      rectangle +(\ucW\paperwidth,-\ucH\paperheight);
+    \begin{scope}
+    \clip ($(current page.north west)+(\ucX\paperwidth,-\ucY\paperheight)$)
+      rectangle +(\ucW\paperwidth,-\ucH\paperheight);
+    \node[anchor=north west,inner sep=0] at
+      ($(current page.north west)+(\ucX\paperwidth+\ucPadX pt,-\ucY\paperheight-\ucPadY pt)$) {%
+      \begin{minipage}{\dimexpr\ucW\paperwidth-\ucPadX pt\relax}
+        \ttfamily\fontsize{\ucFS}{\ucLH}\selectfont
+        \lstinputlisting[style=\ucStyle,firstnumber=\ucFirst,
+          numbersep=\dimexpr\ucPadX pt-\ucNum pt\relax]{resources/code/#2}%
+      \end{minipage}};
+    \end{scope}
+    \ifx\ucBorder\empty\else
+      \draw[draw=\ucBorder,line width=0.4pt]
+        ($(current page.north west)+(\ucX\paperwidth,-\ucY\paperheight)$)
+        rectangle +(\ucW\paperwidth,-\ucH\paperheight);
+    \fi
+  \end{tikzpicture}%
+  \endgroup}
+
+% Fragmentos de Java en las tablas (mismos colores que los bloques de codigo)
+\newcommand{\jk}[1]{\textcolor[HTML]{0000FF}{#1}}   % palabra reservada
+\newcommand{\jt}[1]{\textcolor[HTML]{267F99}{#1}}   % tipo
+\newcommand{\jm}[1]{\textcolor[HTML]{795E26}{#1}}   % metodo
+\newcommand{\jv}[1]{\textcolor[HTML]{001080}{#1}}   % parametro
+\newcommand{\jp}[1]{\textcolor[HTML]{319331}{#1}}   % parentesis
+
+% Consultas derivadas: prefijo en rojo y palabra clave en azul
+\newcommand{\qr}[1]{\textcolor[HTML]{FF0000}{#1}}
+\newcommand{\qb}[1]{\textcolor[HTML]{0000FF}{#1}}
+
+% --- Rectangulos y lineas --------------------------------------------------------
+% \utnrect{color}{grosor}{x}{y}{w}{h}: rectangulo sin relleno (resaltados, marcos)
+\newcommand{\utnrect}[6]{%
+  \begin{tikzpicture}[remember picture,overlay]
+    \draw[#1,line width=#2pt] ($(current page.north west)+(#3\paperwidth,-#4\paperheight)$)
+      rectangle +(#5\paperwidth,-#6\paperheight);
+  \end{tikzpicture}}
+% \utnline[opciones]{x1}{y1}{x2}{y2}: linea (o flecha) entre dos puntos
+\newcommand{\utnline}[5][]{%
+  \begin{tikzpicture}[remember picture,overlay]
+    \draw[#1] ($(current page.north west)+(#2\paperwidth,-#3\paperheight)$) --
+              ($(current page.north west)+(#4\paperwidth,-#5\paperheight)$);
+  \end{tikzpicture}}
