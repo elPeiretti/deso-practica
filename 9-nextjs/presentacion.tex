@@ -1,0 +1,572 @@
+% NextJS - Desarrollo de Software
+% Compilar con: latexmk   (ver .latexmkrc; usa XeLaTeX y el tema de resources/)
+\documentclass[aspectratio=43,10pt,t]{beamer}
+
+\usepackage[spanish,es-noshorthands]{babel}
+\usetheme{UTN}
+\usepackage{deck}
+
+\hypersetup{pdftitle={NextJS - Desarrollo de Software},pdfauthor={UTN FRSF}}
+
+% Notas del orador del original (heredadas de la presentacion de JavaScript)
+\newcommand{\notajs}{\note{"sencillo de aprender" : Hacer enfasis que muchas de las decisiones en js se hicieron con este en mente por más que nos parezcan contraintuitivas u hoy comprobadas como MALAS DECISIONES}}
+
+\begin{document}
+
+% 1
+\utnportadanext{\utntitulo{0.045}{0.447}{NextJS}}
+
+% 2
+\begin{frame}{¿Qué es nextjs?}\relax
+\utnnote[anchor=north,align=center,text width=.96\paperwidth,font=\fontsize{11.6}{16.2}\selectfont]{0.50}{0.365}{NextJS es un framework para \textbf{crear aplicaciones web full stack}.\\ Nos permite abstraernos de algunas configuraciones de las\\ herramientas requeridas por \uline{React} proveyendo ciertos\\ comportamientos por default.}
+\utnpic[height=0.248\paperheight,keepaspectratio=false]{meme-react-next}{0.547}{0.707}{0.372}
+\note{El propósito de este lenguaje de scripting era hacer de "pegamento" para darle interactividad a las paginas web. En ese momento la web eran documentos de texto interconectados entre si. Se baso en Schema para la sintaxis y fue famosamente desarrollado en 10 dias.\\[1ex] Javascript recibe su nombre porque en el momento Java era un nombre ampliamente reconocido.}
+\end{frame}
+
+% 3
+\begin{frame}{¿Qué es React?}\relax
+\begingroup\utnfuente{12.1}{15.2}{11.2}{14.0}
+\begin{itemize}
+  \item React (o Reactjs) es una \textbf{librería JavaScript para construir interfaces de usuario}. Es la V en MVC.
+  \item Se basa en el concepto de \textbf{componentes}, que son pequeñas piezas de código reutilizables que representan partes de la pantalla (por ejemplo, un botón, un formulario, una tarjeta, etc.).
+  \item React propone construir las interfaces de usuario creando y combinando estos Componentes encapsulados que manejan su propio estado.
+  \item En lugar de actualizar manualmente el HTML cuando algo cambia, React se encarga de \textbf{actualizar solo lo necesario en pantalla}.
+\end{itemize}
+\endgroup
+\notajs
+\end{frame}
+
+% 4
+\begin{frame}{¿Qué es un \textbf{componente}?}\relax
+\begingroup\utnfuente{13.1}{18.0}{12.1}{16.5}
+\begin{itemize}
+  \item Un componente es una parte de la UI (interfaz de usuario) que tiene su propia lógica y apariencia. Un componente puede ser tan pequeño como un botón o tan grande como una página completa.
+  \item Los componentes de React son funciones de JavaScript que devuelven \textbf{JSX}:
+\end{itemize}
+\endgroup
+\utncode[style=onedark,x=0.166,y=0.662,w=0.667,h=0.165,bg=282C34,fs=9.9,lh=13.4,padx=3,pady=2.5]{my-button.jsx}
+\notajs
+\end{frame}
+
+% 5
+\begin{frame}{¿Qué es un \textbf{componente}?}\relax
+\begingroup\utnfuente{13.1}{18.0}{12.1}{16.5}
+\begin{itemize}
+  \item Ahora que tenemos MyButton, podemos anidarlo en otro componente:
+\end{itemize}
+\endgroup
+\utncode[style=onedark,x=0.171,y=0.363,w=0.650,h=0.549,bg=282C34,fs=7.8,lh=11.2,padx=3,pady=2]{my-app.jsx}
+\notajs
+\end{frame}
+
+% 6
+\begin{frame}{¿Qué es esa sintaxis rara que parece HTML? ¿\textbf{JSX}?}\relax
+\begingroup\utnfuente{13.1}{18.0}{12.1}{16.5}
+\begin{itemize}
+  \item JSX es una extensión de sintaxis de JavaScript, creada por Facebook, y que imita HTML (o XML).
+  \item A diferencia de HTML, la sintaxis JSX es más potente, pero así también mas compleja, ya que tiene algunas restricciones particulares.
+\end{itemize}
+\endgroup
+\utnpic[height=0.351\paperheight,keepaspectratio=false]{meme-jsx}{0.452}{0.571}{0.467}
+\notajs
+\end{frame}
+
+% 7
+\begin{frame}{Usando JSX}\relax
+\utncode[style=onedark,x=0.298,y=0.196,w=0.404,h=0.353,bg=282C34,fs=6.0,lh=7.6,padx=1.5,pady=1]{about-page.jsx}
+\utnnote[anchor=north west]{0.012}{0.580}{\begin{minipage}[t]{0.95\paperwidth}\utnfuente{11.6}{15.8}{10.7}{14.6}\begin{itemize}
+  \item Los componentes de React son funciones de JavaScript que devuelven \textbf{JSX}:
+\end{itemize}\end{minipage}}
+\utncode[style=onedark,x=0.220,y=0.730,w=0.560,h=0.158,bg=282C34,fs=9.9,lh=12.8,padx=5,pady=2]{user-profile.jsx}
+\notajs
+\end{frame}
+
+% 8
+\begin{frame}{Usando JSX}\relax
+\begingroup\utnfuente{12.1}{15.4}{11.2}{15.3}
+\begin{itemize}
+  \item O sea que… ¿puedo usar JS así derecho en un archivo JSX?
+  \item La respuesta corta es: \textbf{sí}. Puedo crear funciones, constantes, variables, etc. Tal como lo haría en un archivo con extensión .js común
+\end{itemize}
+\endgroup
+\utncode[style=onedark,x=0.199,y=0.457,w=0.619,h=0.441,bg=282C34,fs=7.8,lh=11.6,padx=3.5,pady=2]{format-name.jsx}
+\notajs
+\end{frame}
+
+% 9
+\begin{frame}{Usando JSX}\relax
+\begingroup\utnfuente{12.1}{16.6}{11.2}{15.3}
+\begin{itemize}
+  \item ¿Qué mostraría el siguiente código en el navegador?
+\end{itemize}
+\endgroup
+\utncode[style=onedark,x=0.212,y=0.325,w=0.598,h=0.548,bg=282C34,fs=7.6,lh=11.2,padx=4,pady=2]{lista.jsx}
+\notajs
+\end{frame}
+
+% 10
+\begin{frame}{Usando JSX: Resultado}\relax
+\utnpic[height=0.623\paperheight,keepaspectratio=false]{navegador-resultado}{0.256}{0.262}{0.512}
+\notajs
+\end{frame}
+
+% 11
+\begin{frame}{¿Cómo puedo arrancar?}\relax
+\begingroup\utnfuente{12.1}{16.6}{11.2}{15.3}
+\begin{itemize}
+  \item Primero de todo, necesitamos \textbf{NodeJS} (Next.js requiere la versión 20.9 o superior): \weblink{https://nodejs.org/en/download}
+\end{itemize}
+\endgroup
+\utnpic[height=0.197\paperheight,keepaspectratio=false]{node-descarga}{0.058}{0.402}{0.897}
+\utnrect{red}{0.6}{0.070}{0.499}{0.275}{0.082}
+\utnnote[anchor=north west]{0.012}{0.640}{\begin{minipage}[t]{0.95\paperwidth}\utnfuente{12.1}{16.6}{11.2}{15.3}\begin{itemize}
+  \item Luego, ejecutar los siguientes comandos:
+\end{itemize}\end{minipage}}
+\utncode[style=terminal,x=0.039,y=0.732,w=0.553,h=0.171,bg=1B1B1B,fs=6.6,lh=10.6,padx=3,pady=2.5]{vite.sh}
+\utnnote[anchor=north west,align=left,font=\fontsize{12.1}{16.6}\selectfont]{0.620}{0.752}{- \weblink[Create apps with Vite]{https://vite.dev/guide/}\\- \weblink[Official doc]{https://react.dev/learn/build-a-react-app-from-scratch}}
+\notajs
+\end{frame}
+
+% 12
+\utnejemplo{ejemplo-computadora}{0.586}{0.442}{0.404}{0.536}
+
+% 13
+\begin{frame}\relax
+\utnpic[height=0.956\paperheight,keepaspectratio=false]{dedo}{0.017}{0.022}{0.956}
+\end{frame}
+
+% 14
+\utnejercicio{reactBlue}{Ejercicio 1}
+  {Construir 2 elementos, llamados <AdminPanel~/> y <HomePanel~/>. Decidir si mostrar uno u otro en base a un booleano llamado “isLoggedIn”.}
+  {\textcolor{reactBlue}{Ejemplo:} Si isLoggedIn es true, debería ver el panel de Admin. En caso contrario, ver el Home.}
+
+% 15
+\begin{frame}{¿Cómo actualizar las vistas?}\relax
+\begingroup\utnfuente{13.1}{18.0}{12.1}{16.5}
+\begin{itemize}
+  \item En la mayoría de las aplicaciones que desarrollemos, vamos a necesitar que las vistas sean \textbf{interactivas}, que muestren información y se actualicen cuando la información cambie.
+  \item Para guardar información y actualizar las vistas en consecuencia, React tiene el concepto de State, que se puede acceder haciendo uso de “\textit{useState}”
+\end{itemize}
+\endgroup
+\notajs
+\end{frame}
+
+% 16
+\begin{frame}{Hooks: useState}\relax
+\begingroup\utnfuente{9.9}{11.6}{9.1}{10.7}
+\begin{itemize}
+  \item Los hooks son funciones especiales de React que permiten usar funcionalidades internas (como estado, efectos, contexto, etc.) sin tener que usar clases.
+\end{itemize}
+\endgroup
+\utncode[style=onedark,x=0.110,y=0.356,w=0.793,h=0.412,bg=282C34,fs=6.55,lh=9.8,padx=3.5,pady=2.5]{use-state.jsx}
+\utnnote[anchor=north west]{0.012}{0.880}{\begin{minipage}[t]{0.95\paperwidth}\utnfuente{9.9}{11.6}{9.1}{10.7}\begin{itemize}
+  \item Un hook “engancha” tu componente funcional a características que antes solo estaban en componentes de clase.
+\end{itemize}\end{minipage}}
+\notajs
+\end{frame}
+
+% 17
+\begin{frame}{Props vs State}\relax
+\begingroup\utnfuente{11.6}{15.0}{10.7}{13.8}
+\begin{itemize}
+  \item Hay dos tipos de “modelo" de datos en React: Props y States. Los dos son muy diferentes:
+  \item Las \textbf{Props }son argumentos que \textbf{se pasan a una función}. Permiten que un componente principal pase datos a un componente secundario y personalice su apariencia.
+  \item El \textbf{State }es la “\textbf{memoria}” de un componente. Permite que un componente realice un seguimiento de cierta información y la cambie en respuesta a las interacciones.
+\end{itemize}
+\endgroup
+\utnpic[height=0.289\paperheight,keepaspectratio=false]{meme-props-state}{0.681}{0.686}{0.217}
+\notajs
+\end{frame}
+
+% 18
+\begin{frame}{Props vs State}\relax
+\begingroup\utnfuente{11.6}{15.0}{10.7}{13.8}
+\begin{itemize}
+  \item Un componente principal (padre), generalmente mantiene cierta información en un State (para poder cambiarla) y la pasa a los componentes secundarios (hijos) como Props.
+\end{itemize}
+\endgroup
+\utncode[style=onedark,x=0.094,y=0.385,w=0.775,h=0.567,bg=282C34,fs=5.9,lh=9.3,padx=6,pady=3.5]{padre-hijo.jsx}
+\notajs
+\end{frame}
+
+% 19
+\begin{frame}{Hooks: useEffect}\relax
+\begingroup\utnfuente{11.6}{15.0}{10.7}{13.8}
+\begin{itemize}
+  \item El hook \textit{useEffect }sirve para ejecutar efectos secundarios en un componente.
+  \item Un efecto secundario es cualquier acción fuera del renderizado: \textbf{Llamadas a APIs}. Timers (setTimeout, setInterval), Listeners o suscripciones.
+  \item \textit{useEffect }se usa para sincronizar el estado interno de un componente con algún estado externo.
+  \item Ejecuta un efecto (side effect) definido como primer argumento a modo de callback.
+\end{itemize}
+\endgroup
+\notajs
+\end{frame}
+
+% 20
+\begin{frame}{Hooks: useEffect}\relax
+\begingroup\utnfuente{11.6}{15.0}{10.7}{13.8}
+\begin{itemize}
+  \item Supongamos que deseo consumir una API
+\end{itemize}
+\endgroup
+\utncode[style=onedark,x=0.099,y=0.270,w=0.794,h=0.650,bg=282C34,fs=6.15,lh=9.1,padx=1.5,pady=2]{use-effect.jsx}
+\notajs
+\end{frame}
+
+% 21
+\begin{frame}{Hooks disponibles}\relax
+\utnnote[anchor=north west]{0.040}{0.210}{\begin{minipage}[t]{0.40\paperwidth}\utnfuente{13.1}{17.2}{12.3}{16.0}\begin{itemize}
+  \item \textbf{State Hooks}
+  \begin{itemize}
+    \item useState
+    \item useReducer
+    \item useOptimistic
+  \end{itemize}
+  \item \textbf{Context Hooks}
+  \begin{itemize}
+    \item useContext
+  \end{itemize}
+  \item \textbf{Effect Hooks}
+  \begin{itemize}
+    \item useEffect
+    \item useLayoutEffect
+    \item useInsertionEffect
+    \item useEffectEvent
+  \end{itemize}
+\end{itemize}\end{minipage}}
+\utnnote[anchor=north west]{0.492}{0.210}{\begin{minipage}[t]{0.47\paperwidth}\utnfuente{13.1}{15.6}{12.3}{14.6}\begin{itemize}
+  \item \textbf{Ref Hooks}
+  \begin{itemize}
+    \item useRef
+    \item useImperativeHandle
+  \end{itemize}
+  \item \textbf{Performance Hooks}
+  \begin{itemize}
+    \item useMemo
+    \item useCallback
+    \item useTransition
+    \item useDeferredValue
+  \end{itemize}
+  \item \textbf{Otros}
+  \begin{itemize}
+    \item useDebugValue
+    \item useId
+    \item useSyncExternalStore
+    \item useActionState
+  \end{itemize}
+\end{itemize}\end{minipage}}
+\end{frame}
+
+% 22
+\begin{frame}{Composición}\relax
+\begingroup\utnfuente{10.7}{13.0}{9.9}{12.0}
+\begin{itemize}
+  \item Muchas veces pensamos en un componente como una versión especializada de otro componente más genérico. Por ejemplo "ErrorMessage" es una versión más específica de "Message".
+  \item En React, esto se resuelve usando composition
+\end{itemize}
+\endgroup
+\utncode[style=onedark,x=0.143,y=0.402,w=0.714,h=0.125,bg=282C34,fs=7.0,lh=10.2,padx=3,pady=2]{error-message.jsx}
+\utnnote[anchor=north west]{0.012}{0.575}{\begin{minipage}[t]{0.97\paperwidth}\utnfuente{10.5}{12.6}{9.9}{12.0}\begin{itemize}
+  \item Otra forma de composición se da cuando tenemos componentes que aceptan otros componentes como props.
+  \item \textit{props.children} es una propiedad especial de React, con la que podemos pasar elementos o componentes arbitrarios a un componente para ser renderizados.
+\end{itemize}\end{minipage}}
+\utncode[style=onedark,x=0.069,y=0.833,w=0.855,h=0.107,bg=282C34,fs=5.55,lh=8.5,padx=3,pady=2]{fancy-border.jsx}
+\notajs
+\end{frame}
+
+% 23
+\utnejercicio{reactBlue}{Ejercicio 2}
+  {Construir un botón que, cuando el usuario haga click, llame a una API (ej: "\weblink{https://jsonplaceholder.typicode.com/users}") y liste el contenido del mismo.\\A su vez, crear un botón de “Limpiar” que borre el listado de datos}
+  {}
+
+% 24
+\utnportadanext{\utntitulo{0.045}{0.265}{Vuelta a}\utntitulo{0.045}{0.470}{NextJS}}
+
+% 25
+\begin{frame}{Funcionalidades principales}\relax
+\begingroup\utnfuente{12.4}{14.6}{11.5}{13.6}
+\begin{itemize}
+  \item Un sistema de ruteo basado en archivos que soporta layouts, rutas nesteadas y manejo de errores.
+  \item Soporte para renderizado del lado servidor SSR y del lado cliente CSR. También nos permite definir páginas estáticas (SSG).
+  \item Soporte para diferentes estrategias para dar estilo a componentes como CSS Modules, Tailwind CSS y CSS-in-JS
+  \item Facilidades para generar APIs publicas (Route Handlers) que pueden ser consumidas por nuestros componentes del lado cliente.
+  \item "app router" con soporte para react server components (RSC), layouts anidados y streaming.
+\end{itemize}
+\endgroup
+\note{https://tc39.es/ Ecma International's TC39 is a group of JavaScript developers, implementers, academics, and more, collaborating with the community to maintain and evolve the definition of JavaScript.\\[1ex] La versión del browser: ECMA vela por la retrocompatibilidad pero si la versión de js depende del browser esto significa que nuestro codigo PODRIA FUNCIONAR EN ALGUNOS NAVEGADORES Y NO EN OTROS. He aquí el primero de los *muchas* complejidades relacionadas a javascript. De repente existe una necesidad de reconocer el browser y las features soportadas y es por esto que existen herramientas que se encargan de convertir JS nuevo a equivalentes en JS para que estos puedan correlo. Estas herramientas son TRANSPILADORES porque cambian de un lengua a otro lenguaje, en este caso una version más vieja del mismo lenguaje.}
+\end{frame}
+
+% 26
+\begin{frame}{Otras funcionalidades}\relax
+\begingroup\utnfuente{12.4}{14.6}{11.5}{13.6}
+\begin{itemize}
+  \item Componente custom \textbf{Images }construido sobre el <img> nativo que permite lazy loading de imágenes y la optimización dependiendo a la resolución del dispositivo que lo consume.
+  \item Componente custom \textbf{Link }que pre-carga pages en background para transiciones de pantalla más rápidas
+  \item Integraciones con herramientas de analíticas y monitoreo populares para conocer la performance de nuestra app
+  \item Integraciones con diferentes servicios de Vercel para la optimización (ej: \weblink[Edge Functions]{https://vercel.com/docs/functions/edge-functions}) y facilitar el despliegue de nuestras aplicaciones:
+  \begin{itemize}
+    \item Tener en cuenta que el uso de estas funcionalidades pueden llevarnos a estar acoplados al vendedor.
+  \end{itemize}
+\end{itemize}
+\endgroup
+\end{frame}
+
+% 27
+\begin{frame}{Inicializar un proyecto en NextJS}\relax
+\begingroup\utnfuente{13.1}{18.0}{12.1}{16.5}
+\begin{itemize}
+  \item Ver \weblink[NextJS Get Started]{https://nextjs.org/docs/app/getting-started/installation} para más información
+\end{itemize}
+\endgroup
+\utnpic[height=0.631\paperheight,keepaspectratio=false]{inicio-rapido}{0.138}{0.286}{0.724}
+\end{frame}
+
+% 28
+\begin{frame}{Inicializar un proyecto en NextJS}\relax
+\begingroup\utnfuente{13.1}{18.0}{12.1}{16.5}
+\begin{itemize}
+  \item Al correr “npm run dev” se visualiza lo siguiente
+\end{itemize}
+\endgroup
+\utnpic[height=0.627\paperheight,keepaspectratio=false]{next-bienvenida}{0.299}{0.309}{0.402}
+\end{frame}
+
+% 29
+\begin{frame}{App Router}\relax
+\begingroup\utnfuente{13.1}{18.0}{12.1}{16.5}
+\begin{itemize}
+  \item NextJS utiliza el App Router: las rutas se definen con carpetas y archivos dentro del directorio app
+  \item Está basado en React Server Components: las pages y layouts son Server Components por defecto. También soporta Streaming
+  \item Es el router que se crea por defecto con create-next-app y el que recomiendan las documentaciones de React y de Next.js
+  \item Al consultar la documentación, usar la sección App Router (nextjs.org/docs/app)
+\end{itemize}
+\endgroup
+\end{frame}
+
+% 30
+\begin{frame}{Estructura de proyecto en next js}\relax
+\begingroup\utnfuente{13.1}{16.5}{12.1}{15.2}
+\begin{itemize}
+  \item Al inicializar un proyecto nuevo veremos los siguientes directorios principales
+  \begin{itemize}
+    \item app: El App Router utiliza el file system como base para construir las rutas. Cada carpeta es un segmento de la URL y la ruta queda disponible cuando se agrega un archivo page (page.tsx)
+    \item app/api: Dentro de app podemos crear carpetas (ej: app/api/users) con un archivo route.ts, que se trata como un endpoint público del lado servidor (Route Handler)
+    \item public: Directorio donde se almacenan los archivos estáticos como imágenes que pueden ser referenciados desde nuestra app.
+  \end{itemize}
+\end{itemize}
+\endgroup
+\end{frame}
+
+% 31
+\begin{frame}{Estructura de proyecto en next js}\relax
+\begingroup\utnfuente{12.2}{14.4}{11.4}{13.4}
+\setbeamerfont{itemize/enumerate subsubbody}{size=\fontsize{10.4}{12.3}\selectfont}
+\begin{itemize}
+  \item Contamos con algunos archivos principales que podemos modificar o agregar
+  \begin{itemize}
+    \item next.config.ts (o .js) : Archivo de configuraciones de nextjs
+    \item package.json: Dependencias del proyecto
+    \item .env: Archivo donde podemos definir variables de entorno
+    \begin{itemize}
+      \item También incluye soporte para definir diferentes entornos usando .env.local .env.production y .env.development
+    \end{itemize}
+    \item proxy.ts (antes middleware.ts, renombrado en Next.js 16): Define código que debe ejecutarse al recibir una request para modificar la respuesta, redirigir o responder directamente. En este archivo se define la función proxy y las rutas que matchean
+    \item \weblink[otros...]{https://nextjs.org/docs/getting-started/project-structure\#top-level-files}
+  \end{itemize}
+\end{itemize}
+\endgroup
+\end{frame}
+
+% 32
+\begin{frame}{Pages y Layouts}\relax
+\begingroup\utnfuente{11.1}{13.0}{10.2}{12.0}
+\begin{itemize}
+  \item El App Router de NextJS utiliza los archivos de nuestro file system para definir las rutas. Las carpetas dentro de app definen los segmentos de la URL.
+  \item En NextJS una page es un componente de react que se exporta por default desde un archivo page (page.js, page.jsx o page.tsx) dentro de app. Una ruta no es pública hasta que existe su archivo page.
+  \item Cada page está asociada con la ruta donde se encuentra:
+  \begin{itemize}
+    \item Si creamos app/page.tsx el componente tendrá la ruta "/"
+    \item Si creamos app/home/page.tsx el componente tendrá la ruta "/home"
+    \item Si creamos app/profile/page.tsx el componente tendrá la ruta "/profile"
+  \end{itemize}
+  \item Un layout (layout.tsx) es UI compartida entre varias pages. El root layout (app/layout.tsx) es obligatorio y debe incluir <html> y <body>.
+\end{itemize}
+\endgroup
+\end{frame}
+
+% 33
+\begin{frame}{Rutas}\relax
+\begingroup\utnfuente{13.1}{18.0}{12.1}{16.5}
+\begin{itemize}
+  \item Rutas simples: Cada carpeta es un segmento de la URL y necesita su archivo page para ser una ruta pública
+  \begin{itemize}
+    \item app/page.tsx \flecha{} /
+    \item app/blog/page.tsx \flecha{} /blog
+  \end{itemize}
+  \item Rutas anidadas: Si se crean directorios anidados el router respetará esos directorios para asignar los nombres de ruta
+  \begin{itemize}
+    \item app/blog/first-post/page.tsx \flecha{} /blog/first-post
+    \item app/dashboard/settings/username/page.tsx \flecha{} /dashboard/settings/username
+  \end{itemize}
+\end{itemize}
+\endgroup
+\end{frame}
+
+% 34
+\begin{frame}{Rutas}\relax
+\begingroup\utnfuente{13.1}{18.0}{12.1}{16.5}
+\begin{itemize}
+  \item Rutas dinámicas: un segmento dinámico se crea nombrando la carpeta [nombre] (por convención [id]) y matchea con valores al recibir la request
+  \begin{itemize}
+    \item app/posts/[id]/page.tsx \flecha{} /posts/1, /posts/2, etc...
+    \item El valor llega a la page en el prop params, que es una Promise (usar await)
+  \end{itemize}
+\end{itemize}
+\endgroup
+\utncode[style=vsplano,x=0.358,y=0.693,w=0.568,h=0.163,bg=1E1E1E,fs=6.3,lh=7.4,padx=5.4,pady=3.6]{post-page.tsx}
+\end{frame}
+
+% 35
+\begin{frame}{Navegación}\relax
+\begingroup\utnfuente{13.1}{18.0}{12.1}{16.5}
+\begin{itemize}
+  \item El router de nextjs permite hacer navegación del lado cliente de manera similar a una SPA mediante el componente propio \textbf{Link }que wrappea un <a> de html.
+  \begin{itemize}
+    \item Es importante usarlo ya que los <a> generarán un recarga completa del sitio
+  \end{itemize}
+\end{itemize}
+\endgroup
+\utncode[style=nextdocs,x=0.414,y=0.480,w=0.451,h=0.471,bg=FFFFFF,fs=4.4,lh=6.45,padx=4.5,pady=2.5]{link.jsx}
+\utnrect{black}{0.6}{0.414}{0.480}{0.451}{0.471}
+\end{frame}
+
+% 36
+\begin{frame}{Navegación}\relax
+\begingroup\utnfuente{13.1}{18.0}{12.1}{16.5}
+\begin{itemize}
+  \item Para navegar desde código JavaScript podemos usar el hook useRouter (de next/navigation). \textbf{Solo funciona en Client Components} ("use client").
+\end{itemize}
+\endgroup
+\utncode[style=vsplano,x=0.145,y=0.450,w=0.701,h=0.381,bg=1E1E1E,fs=6.0,lh=6.9,padx=5.4,pady=3.6]{read-more.tsx}
+\end{frame}
+
+% 37
+\begin{frame}{Renderizado}\relax
+\begingroup\utnfuente{11.6}{15.6}{11.6}{15.6}
+Next.js provee dos tipos de renderizado (generación de html) según el tipo de componente que se utilice:\par
+\begin{itemize}\setlength{\leftskip}{0.075\paperwidth}
+  \item \textbf{Client components}: se utilizan cuando se necesita estado (useState), eventos (onClick), APIs del navegador o custom hooks.
+  \item \textbf{Server components}: son los componentes por defecto de Next.js y se procesan y renderizan del lado servidor (al usuario le llega el html generado)
+\end{itemize}
+\endgroup
+\utnpic[height=0.270\paperheight,keepaspectratio=false]{server-side-rendering}{0.570}{0.681}{0.410}
+\end{frame}
+
+% 38
+\begin{frame}{Renderizado: Server components}\relax
+\begingroup\utnfuente{12.6}{13.9}{11.6}{12.8}
+\begin{itemize}
+  \item Por default, las pages y layouts de NextJS son Server Components: se renderizan en el servidor, por lo que la primer request ya llega con HTML relacionado al contenido en lugar de depender completamente del cliente.
+  \item De esta manera nuestro sitio performa mejor en cuestiones de SEO
+  \item Al recibir una página por primera vez igual es necesario esperar a que el código JavaScript cargue para que se vuelva interactiva
+  \begin{itemize}
+    \item Este proceso en react se conoce como \weblink[hidratación]{https://react.dev/reference/react-dom/client/hydrateRoot} y hace que react se conecte al html existente y tome control del \textbf{DOM}
+  \end{itemize}
+\end{itemize}
+\endgroup
+\end{frame}
+
+% 39
+\begin{frame}{Renderizado: Server components}\relax
+\begingroup\utnfuente{13.1}{18.0}{12.1}{16.5}
+\begin{itemize}
+  \item Las pages son Server Components: podemos hacerlas async y usar await directamente para obtener datos.
+  \item Al correr en el servidor podemos usar credenciales y API keys sin exponerlas al cliente, y se reduce el JavaScript que recibe el navegador.
+  \item Para mostrar algo mientras tanto, es posible agregar un archivo loading.tsx (o un <Suspense>) con la UI de carga: el resto se envía por streaming
+  \item Los Server Components \textbf{no pueden usar useState ni eventos} (onClick): para eso están los Client Components
+\end{itemize}
+\endgroup
+\end{frame}
+
+% 40
+\begin{frame}{Server Components: ejemplo}\relax
+\utncode[style=vsplano,x=0.100,y=0.232,w=0.794,h=0.666,bg=1E1E1E,fs=6.0,lh=6.9,padx=5.4,pady=3.6]{users-page.tsx}
+\end{frame}
+
+% 41
+\begin{frame}{Renderizado: Client components}\relax
+\begingroup\utnfuente{13.1}{18.0}{12.1}{16.5}
+\begin{itemize}
+  \item Cuando necesitamos estado (useState), eventos (onClick) o APIs del navegador usamos Client Components: se declaran agregando \textbf{\red{"use client"}} al inicio del archivo, antes de los imports.
+  \item Lo habitual es combinarlos con Server components: una page (Server Component) obtiene los datos y se los pasa por props a Client Components interactivos.
+\end{itemize}
+\endgroup
+\end{frame}
+
+% 42
+\begin{frame}{Renderizado: Client components}\relax
+\begingroup\utnfuente{13.1}{16.5}{12.1}{15.2}
+\begin{itemize}
+  \item Un Client Component ("use client") puede obtener datos del lado cliente de alguna de las siguientes maneras:
+  \begin{itemize}
+    \item Utilizar el hook useEffect y luego modificar el state del componente
+    \item Utilizar alguna librería de data-fetching como \weblink[swr]{https://swr.vercel.app/es-ES} o \weblink[tanstack query]{https://tanstack.com/query/latest/} para recuperar datos del lado cliente.
+    \item Recibir una promesa desde un Server Component y leerla con la API use de React (dentro de un <Suspense>)
+  \end{itemize}
+  \item Es importante recordar que los datos pedidos del lado cliente no vienen en el HTML inicial: puede afectar métricas de SEO y la página se muestra "cargando", algo que los usuarios pueden percibir como lento.
+\end{itemize}
+\endgroup
+\end{frame}
+
+% 43
+\begin{frame}{Desplegando nuestra aplicación}\relax
+\begingroup\utnfuente{13.1}{18.0}{12.1}{16.5}
+\begin{itemize}
+  \item Nextjs incluye el comando \textbf{next build} que genera una versión optimizada de nuestra aplicación para ser desplegada. Como resultado se genera un directorio \textbf{.next} que incluye
+  \begin{itemize}
+    \item HTML
+    \item Archivos CSS para estilos globales y por scope
+    \item Javascript optimizado para el pre-renderizado de contenido dinámico
+    \item Javascript optimizado para la interactividad del lado cliente por react
+  \end{itemize}
+\end{itemize}
+\endgroup
+\end{frame}
+
+% 44
+\begin{frame}{Desplegando nuestra aplicación - Vercel}\relax
+\begingroup\utnfuente{12.4}{14.8}{11.5}{13.8}
+\begin{itemize}
+  \item Vercel es la companía detras de NextJS y ofrece un servicio de hosting para aplicaciones altamente integrado que por default no require configuraciones complejas.
+  \item Permite generar deploys integrados a git, pudiendo ver entornos de preview antes de mergear cambios de un pull request o por cada commit.
+  \item Las api routes se llevan a serverless functions de forma automática
+  \item Los assets se comprimen y optimizan para distribuirse desde CDNS
+  \item Tiene un nivel inicial gratuito pero luego pagamos en base al consumo
+\end{itemize}
+\endgroup
+\end{frame}
+
+% 45
+\begin{frame}{Desplegando nuestra aplicación - Propio}\relax
+\begingroup\utnfuente{12.2}{14.3}{11.3}{13.3}
+\begin{itemize}
+  \item Las integraciones que provee vercel son convenientes pero nos atan al vendedor y los costos pueden volverse elevados.
+  \item Para evitar esto NextJS tambien nos permite usar nuestros propios proveedores o dispositivos mediante el uso de NodeJs o Docker
+  \item Para generar una imagen de docker deberemos buildear nuestra imagen de la aplicación a partir de un Dockerfile
+  \begin{itemize}
+    \item Ejemplo de \weblink[dockerfile]{https://github.com/vercel/next.js/blob/canary/examples/with-docker/Dockerfile} para nextjs (con output: "standalone" en next.config.js se genera una imagen más liviana)
+  \end{itemize}
+  \item Luego con nuestra imagen generada podemos llevarla a cualquier orquestador de containers como Kubernetes o ejecutarlas en un único nodo en algún proveedor cloud o servidor físico que dispongamos.
+\end{itemize}
+\endgroup
+\end{frame}
+
+% 46
+\utnejemplo{ejemplo-gato}{0.579}{0.482}{0.388}{0.518}
+
+% 47
+\utnejercicio{nextOrange}{Ejercicio 3}
+  {Crear un menú principal con 2 opciones: “Ver usuarios” o “Ver alojamientos”. Depende cuál se seleccione, se deberán buscar los usuarios, o habitaciones, y ser mostrados en pantalla automáticamente al momento de entrar a la ruta (/users o /rooms).}
+  {\textcolor{nextOrange}{Extra: Agregar un archivo loading.tsx (o un <Suspense>) para mostrar un componente de carga al momento de esperar la respuesta.}}
+
+\end{document}
