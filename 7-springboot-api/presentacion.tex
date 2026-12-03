@@ -1,0 +1,314 @@
+% Spring Boot: API REST - Desarrollo de Software
+% Compilar con: latexmk   (ver .latexmkrc; usa XeLaTeX y el tema de resources/)
+\documentclass[aspectratio=43,10pt,t]{beamer}
+
+\usepackage[spanish,es-noshorthands]{babel}
+\usetheme{UTN}
+\usepackage{deck}
+% Margenes del cuadro de texto de la plantilla original
+\setbeamersize{text margin left=0.022\paperwidth,text margin right=0.029\paperwidth}
+\AtBeginDocument{\setlength{\leftmargini}{0.05\paperwidth}\setlength{\leftmarginii}{0.05\paperwidth}}
+
+\hypersetup{pdftitle={Spring Boot: API REST - Desarrollo de Software},pdfauthor={UTN FRSF}}
+
+\begin{document}
+
+% 1
+\begin{utnfondo}
+  \utntitulo{0.045}{0.442}{Spring Boot}
+  \utnsubtitulo{0.044}{0.630}{Desarrollo de Software}
+  \utnpic{spring-boot-logo}{0.660}{0.751}{0.300}
+\end{utnfondo}
+
+% 2
+\begin{frame}{¿Cómo se comunican las aplicaciones?}\relax
+\utnpic[height=0.783\paperheight,keepaspectratio=false]{diagrama-componentes}{0.122}{0.187}{0.747}
+\end{frame}
+
+% 3
+\begin{frame}{¿Cómo se comunican las aplicaciones? API}\relax\espacioantes
+\begingroup
+\setbeamerfont{itemize/enumerate body}{size=\fontsize{11.1}{13.9}\selectfont}
+\begin{flechas}
+  \item\relax \textbf{API} = Application Programming Interface
+  \item\relax Define \textbf{cómo interactuar con el sistema}
+  \item\relax Es un conjunto de reglas o protocolos que permite a las aplicaciones informáticas comunicarse entre sí para intercambiar datos, características y funcionalidades.
+  \item\relax Suele explicarse en términos de cliente y servidor. La aplicación que envía la solicitud se llama \textbf{cliente}, y la que envía la respuesta se llama \textbf{servidor}.
+  \item\relax A veces se consideran como \textbf{contratos} con documentación que representa un acuerdo entre las partes: si una de las partes envía una solicitud remota con cierta estructura en particular, esa misma estructura determinará cómo responderá el software de la otra parte.
+\end{flechas}
+\endgroup
+\end{frame}
+
+% 4
+\begin{frame}{¿Cómo se comunican las aplicaciones? Protocolos}\relax\espacioantes
+\begingroup
+\setbeamerfont{itemize/enumerate body}{size=\fontsize{16.6}{22.7}\selectfont}
+\begin{flechas}
+  \item\relax \textbf{HTTP} (el más común)
+  \item\relax \textbf{SOAP}: XML-based, strong contracts (WSDL)
+  \item\relax \textbf{GraphQL}: Flexible queries and schemas
+  \item\relax \textbf{gRPC}: Binary, high-performance RPC (Protobuf)
+  \item\relax \textbf{WebSocket}
+  \item\relax Y más...
+\end{flechas}
+\endgroup
+\end{frame}
+
+% 5
+\begin{frame}{¿Cómo se comunican las aplicaciones? Nuestro TP}\relax
+\utnpic[height=0.692\paperheight,keepaspectratio=false]{nuestro-tp}{0.181}{0.210}{0.637}
+\utnfill{white}{0.642}{0.269}{0.134}{0.063}
+\utnline[ptRed,line width=1.13pt,-{Stealth[length=4.5pt,width=4pt]}]{0.642}{0.7232}{0.525}{0.7135}
+\utnnote[anchor=north west,text=ptRed,font=\fontsize{9.6}{11}\selectfont\bfseries]{0.408}{0.693}{API REST}
+\utnrect{ptRed}{1.13}{0.646}{0.688}{0.123}{0.165}
+\utnpic[height=0.349\paperheight,keepaspectratio=false]{meme-restaurante}{0.044}{0.592}{0.219}
+\end{frame}
+
+% 6
+\begin{frame}{API REST: Principios}\relax\espacioantes
+\begingroup
+\setbeamerfont{itemize/enumerate body}{size=\fontsize{12.1}{13.6}\selectfont}
+\begin{itemize}
+  \item\relax \textbf{REpresentational State Transfer}
+  \item\relax \textbf{Stateless}: no se almacena la información del cliente entre las solicitudes GET y que cada una de ellas es independiente y está desconectada del resto
+  \item\relax \textbf{Client–Server}: arquitectura cliente-servidor compuesta de clientes, servidores y recursos, con la gestión de solicitudes a través de HTTP.
+  \item\relax \textbf{Cacheable:} las respuestas pueden ser almacenadas por el cliente
+  \item\relax \textbf{Uniform Interface}: Todas las solicitudes de API para el mismo recurso deben tener el mismo aspecto, sin importar de dónde provenga la solicitud.
+  \item\relax \textbf{Layered System}: Las posibles sub-capas deben ser invisibles para el cliente
+\end{itemize}
+\endgroup
+\end{frame}
+
+% 7
+\begin{frame}{El protocolo HTTP}\relax\espacioantes
+\begin{itemize}
+  \item\relax \textbf{HTTP} Es un protocolo de capa de aplicación para transmisión de información y documentos
+  \item\relax Define un conjunto de métodos (operaciones)
+\end{itemize}
+\utnpic[height=0.532\paperheight,keepaspectratio=false]{http-request}{0.072}{0.419}{0.825}
+\end{frame}
+
+% 8
+\begin{frame}{El protocolo HTTP}\relax\espacioantes
+\begingroup
+\setbeamerfont{itemize/enumerate subbody}{size=\fontsize{12.1}{16.5}\selectfont}
+\begin{itemize}
+  \item\relax Un método HTTP, puede ser:
+  \begin{itemize}
+    \item\relax \textbf{GET}
+    \item\relax \textbf{POST}
+    \item\relax \textbf{PUT}
+    \item\relax \textbf{DELETE}
+    \item\relax \textbf{PATCH}
+  \end{itemize}
+  \item\relax El recurso pedido siempre se identifica por una URL
+  \item\relax Las cabeceras HTTP opcionales, que pueden aportar información adicional.
+  \item\relax Opcionalmente algunos métodos como POST envían un cuerpo de mensaje con carga útil.
+\end{itemize}
+\endgroup
+\end{frame}
+
+% 9
+\begin{frame}{El protocolo HTTP}\relax
+\begin{itemize}
+  \item\relax \textbf{Parámetros de ruta}: forman parte de la ruta e identifican un recurso.
+  \item\relax \textbf{Parámetros de consulta}: van después del ? como clave=valor y se separan con \&. Se utilizan para filtrar, ordenar o paginar
+\end{itemize}
+\utnnote[anchor=north west,text=ptGray,font=\ttfamily\fontsize{11.1}{13}\selectfont]{0.070}{0.648}{GET /usuarios\textcolor[HTML]{8E7CC3}{/42}/pedidos\textcolor[HTML]{F6B26B}{?estado=activo\&pagina=2}}
+\end{frame}
+
+% 10
+\begin{frame}{El protocolo HTTP}\relax\espacioantes
+\begingroup
+\setbeamerfont{itemize/enumerate body}{size=\fontsize{12.1}{16.5}\selectfont}
+\begin{itemize}
+  \item\relax A partir de una petición, la respuesta generada tendrá asociada un código:
+  \item\relax \textbf{1xx} – Informational (Request received, continuing process)
+  \item\relax \textbf{2xx} – Success (Request processed successfully)
+  \item\relax \textbf{3xx} – Redirection (Client must follow another URI)
+  \item\relax \textbf{4xx} – Client Error (Problem with request)
+  \item\relax \textbf{5xx} – Server Error (Server failed to process request)
+\end{itemize}
+\endgroup
+\utnpic[height=0.300\paperheight,keepaspectratio=false]{meme-http-status}{0.483}{0.666}{0.454}
+\utnrect{ptGray}{0.4}{0.483}{0.666}{0.454}{0.300}
+\end{frame}
+
+% 11
+\begin{frame}{Arquitectura Típica de una API REST}\relax
+% Diagrama de capas redibujado (el original es una captura recortada)
+\begin{tikzpicture}[remember picture,overlay,shift={(current page.north west)},
+    x=\paperwidth,y=-\paperheight,line width=0.6pt,
+    capa/.style={font=\fontsize{10.4}{12}\selectfont\bfseries,text=lyText},
+    nota/.style={font=\fontsize{6.4}{7.7}\selectfont,text=lyText,align=center}]
+  \fill[lyBg] (0.050,0.280) rectangle (0.950,0.817);
+  \draw[black,line width=1.8pt] (0.050,0.550) -- (0.950,0.550);
+  \filldraw[fill=lyRed,draw=lyRedD] (0.0535,0.281) rectangle (0.7835,0.447);
+  \filldraw[fill=lyBlue,draw=lyBlueD] (0.0535,0.467) rectangle (0.7835,0.637);
+  \filldraw[fill=lyYellow,draw=lyYellowD] (0.0535,0.655) rectangle (0.7835,0.830);
+  \filldraw[fill=lyRed,draw=lyRedD,rounded corners=4pt] (0.806,0.281) rectangle (0.946,0.531);
+  \filldraw[fill=lyYellow,draw=lyYellowD,rounded corners=4pt] (0.806,0.572) rectangle (0.946,0.840);
+  \fill[white] (0.050,0.817) rectangle (0.950,0.850);
+  \draw[black,line width=0.8pt] (0.050,0.817) -- (0.950,0.817);
+  \node[capa] at (0.418,0.317) {Web Layer};
+  \node[nota] at (0.418,0.385) {(Controllers, exception handlers, filters, view templates, etc)};
+  \node[capa] at (0.418,0.503) {Service Layer};
+  \node[nota] at (0.418,0.575) {(Application services and infrastructure services like mailer, printer, etc)};
+  \node[capa] at (0.418,0.693) {Repository Layer};
+  \node[nota] at (0.418,0.763) {(Repository interfaces and their implementations)};
+  \node[capa,font=\fontsize{11}{13}\selectfont\bfseries] at (0.876,0.408) {DTOs};
+  \node[capa,font=\fontsize{9.4}{10.6}\selectfont\bfseries,align=center] at (0.876,0.629) {Domain\\Model};
+  \node[nota,font=\fontsize{6.6}{7.4}\selectfont] at (0.876,0.734) {(domain\\services,\\entities and\\value objects)};
+\end{tikzpicture}
+\end{frame}
+
+% 12
+\begin{frame}{API Rest con Spring Boot}\relax\espacioantes
+\parrafo{Etiquetas a utilizar:}\vspace{2.6pt}
+\begingroup
+\setbeamerfont{itemize/enumerate subbody}{size=\fontsize{12.1}{16.5}\selectfont}
+\begin{itemize}
+  \item\relax @RestController: para definir las clases que definen métodos que se utilizan para manejar solicitudes HTTP
+  \begin{itemize}
+    \item\relax @GetMapping(“ruta”)
+    \item\relax @PostMapping(“ruta”)
+    \item\relax @PutMapping(“ruta”)
+    \item\relax …
+  \end{itemize}
+  \item\relax @Service: para definir las clases que poseen la lógica de negocio
+  \item\relax @Repository: para definir las clases que acceden a los datos
+\end{itemize}
+\endgroup
+\end{frame}
+
+% 13
+\begin{frame}{API Rest con Spring Boot}\relax\espacioantes
+\parrafo{Endpoints: como definir rutas y datos a recibir}\vspace{2.6pt}
+\begingroup
+\setbeamerfont{itemize/enumerate subbody}{size=\fontsize{12.1}{16.5}\selectfont}
+\begin{itemize}
+  \item\relax Path: es la ruta de nuestro endpoint. Por ej si definimos:
+  \begin{itemize}
+    \item\relax @GetMapping(“/usuarios/\{userId\}”)
+    \item\relax nuestro path es \red{/usuarios/\{userId\}}
+  \end{itemize}
+  \item\relax \textbf{@PathVariable} permite indicar que nuestro objeto corresponde a una \textbf{variable} del \textbf{path}
+  \item\relax \textbf{@RequestParam} permite indicar que nuestro objeto corresponde a un \textbf{parámetro de consulta}
+  \item\relax \textbf{@RequestBody} permite indicar que nuestro objeto corresponde al \textbf{payload} de la request HTTP
+\end{itemize}
+\endgroup
+\end{frame}
+
+% 14
+\begin{frame}{API Rest con Spring Boot}\relax\espacioantes
+\parrafo{Ejemplo:}
+\utncode[style=vsjavasin,x=0.018,y=0.300,w=0.955,h=0.626,bg=FFFFFF,fs=7.36,lh=9.53,padx=4.6,pady=3.4,depth=1]{update-user.java}
+\end{frame}
+
+% 15
+\begin{frame}{API Rest con Spring Boot}\relax\espacioantes
+\parrafo{ResponseEntity representa la respuesta HTTP completa:}\vspace{2.6pt}
+\parrafo{– código de estado}\vspace{2.6pt}
+\parrafo{– encabezados}\vspace{2.6pt}
+\parrafo{– cuerpo.}\vspace{2.6pt}
+\begin{itemize}
+  \item\relax Como resultado, podemos usarlo para configurar completamente la respuesta HTTP.
+  \item\relax Es un tipo genérico por lo que podemos usar cualquier tipo como cuerpo de respuesta del body.
+\end{itemize}
+\end{frame}
+
+% 16
+\begin{frame}{JSON}\relax\espacioantes
+\begingroup
+\setbeamerfont{itemize/enumerate body}{size=\fontsize{11.1}{12.6}\selectfont}
+\begin{itemize}
+  \item\relax JavaScript Object Notation (JSON) es un formato basado en texto estándar para representar datos estructurados en la sintaxis de objetos de JavaScript.
+  \item\relax SpringBoot utiliza \textbf{Jackson} por defecto para transformar JSON a Objetos y viceversa
+\end{itemize}
+\endgroup
+\utncode[style=vsjson,x=0.023,y=0.500,w=0.553,h=0.412,bg=FFFFFF,fs=6.03,lh=7.95,padx=22.6,pady=1.0,num=13.1]{usuario.json}
+\utncode[style=vsjava,x=0.588,y=0.490,w=0.379,h=0.433,bg=FFFFFF,fs=5.50,lh=7.25,padx=22.8,pady=1.2,num=13.6]{User.java}
+\end{frame}
+
+% 17
+\begin{frame}{Cómo probar aplicaciones web HTTP?}\relax\espacioantes
+\begingroup
+\setbeamerfont{itemize/enumerate body}{size=\fontsize{13.2}{15.6}\selectfont}
+\setbeamerfont{itemize/enumerate subbody}{size=\fontsize{12.1}{15.6}\selectfont}
+\begin{itemize}
+  \item\relax Curl
+  \begin{itemize}
+    \item\relax \href{https://curl.se/}{\uline{https:/\allowbreak{}/\allowbreak{}curl.se/}}
+  \end{itemize}
+  \item\relax Postman
+  \begin{itemize}
+    \item\relax \href{https://www.postman.com/}{\uline{https:/\allowbreak{}/\allowbreak{}www.postman.com/}}
+  \end{itemize}
+  \item\relax Insomnia
+  \begin{itemize}
+    \item\relax \href{https://insomnia.rest/}{\uline{https:/\allowbreak{}/\allowbreak{}insomnia.rest/}}
+  \end{itemize}
+  \item\relax Hoppscotch
+  \begin{itemize}
+    \item\relax \href{https://hoppscotch.io/}{\uline{https:/\allowbreak{}/\allowbreak{}hoppscotch.io/}}
+  \end{itemize}
+  \item\relax Apidog
+  \begin{itemize}
+    \item\relax \href{https://apidog.com/}{\uline{https:/\allowbreak{}/\allowbreak{}apidog.com/}}
+  \end{itemize}
+\end{itemize}
+\endgroup
+\utnnote[anchor=base west,font=\fontsize{13.2}{18}\selectfont]{0.194}{0.893}{\href{https://http.cat/}{\uline{https:/\allowbreak{}/\allowbreak{}http.cat/}}}
+\utnpic[height=0.454\paperheight,keepaspectratio=false]{meme-http-cats}{0.720}{0.374}{0.219}
+\end{frame}
+
+% 18
+\begin{utnfondo}
+  \utntitulo{0.044}{0.275}{Ejemplo}
+  \utnnote[anchor=north west,text=white]{0.043}{0.418}{\begin{minipage}[t]{0.913\paperwidth}
+  \fontsize{11.1}{15.1}\selectfont\justifying
+  Implementar un API que permita:\par\vspace{2.6pt}
+  \itemguion{0.0097\paperwidth}{0.05\paperwidth}{Calcular la multiplicación de dos enteros que se pasan por path}
+  \itemguion{0.0097\paperwidth}{0.05\paperwidth}{Calcular múltiples multiplicaciones entre diferentes enteros en una sola request:}
+  \end{minipage}}
+  \utncode[style=vsjson,x=0.047,y=0.650,w=0.350,h=0.328,bg=FFFFFF,fs=6.59,lh=8.70,padx=23.7,pady=1.2,num=10.8]{request.json}
+  \utncode[style=vsjson,x=0.536,y=0.678,w=0.314,h=0.293,bg=FFFFFF,fs=8.25,lh=11.0,padx=34.4,pady=1.5,num=17.6,first=12]{response.json}
+\end{utnfondo}
+
+% 19
+\begin{frame}\relax
+\utnpic[height=0.774\paperheight,keepaspectratio=false]{meme-dedo}{0.210}{0.113}{0.580}
+\end{frame}
+
+% 20
+\begin{frame}{Ejercicio}\relax\espacioantes
+\parrafo{Un cliente le ha solicitado implementar una API REST que le permita gestionar la información de sus Libros. Para esto, el API debe proveer los siguientes endpoints:}
+\utnnote[anchor=north west]{0.075}{0.425}{\begingroup\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.12}\arrayrulewidth=0.6pt
+\fontsize{9.1}{11}\selectfont
+\begin{tabular}{|>{\raggedright\arraybackslash}p{0.17\paperwidth}|>{\raggedright\arraybackslash}p{0.20\paperwidth}|>{\raggedright\arraybackslash}p{0.43\paperwidth}|}
+\hline
+\textbf{HTTP Method} & \textbf{Endpoint} & \textbf{Description} \\
+\hline
+\code{GET} & \code{/books} & Get all books \\
+\hline
+\code{GET} & \code{/books/\{id\}} & Get a single book by ID \\
+\hline
+\code{POST} & \code{/books} & Add a new book \\
+\hline
+\code{PUT} & \code{/books/\{id\}} & Update a book (return 201) \\
+\hline
+\code{DELETE} & \code{/books/\{id\}} & Delete a book by ID \\
+\hline
+\end{tabular}\endgroup}
+\utnnote[anchor=north west]{0.025}{0.707}{\fboxsep=0pt\fboxrule=0.4pt\fbox{\begin{minipage}[t][0.261\paperheight][t]{0.446\paperwidth}
+  \vspace{0.022\paperheight}\raggedright
+  \leftskip=0.01\paperwidth\rightskip=0.01\paperwidth plus 2em
+  \color{ptGray}\fontsize{9.1}{10.6}\selectfont
+  \textbf{Notas}:\par
+  \itemguion{0.0125\paperwidth}{0.05\paperwidth}{utilizar como base de datos un Map en memoria}
+  \itemguion{0.0125\paperwidth}{0.05\paperwidth}{crear el endpoint DELETE con chatGPT/Gemini/etc}
+\end{minipage}}}
+\utncode[style=vsjava,x=0.509,y=0.730,w=0.395,h=0.216,bg=FFFFFF,fs=7.38,lh=9.60,padx=26.0,pady=1.5,num=12.6]{Book.java}
+\end{frame}
+
+\end{document}
