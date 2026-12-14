@@ -1,0 +1,266 @@
+% Spring Data - Desarrollo de Software
+% Diapositivas 21-34 de la presentacion original de Spring Boot.
+% Compilar con: latexmk   (ver .latexmkrc; usa XeLaTeX y el tema de resources/)
+\documentclass[aspectratio=43,10pt,t]{beamer}
+
+\usepackage[spanish,es-noshorthands]{babel}
+\usetheme{UTN}
+\usepackage{deck}
+\setbeamersize{text margin left=0.022\paperwidth,text margin right=0.029\paperwidth}
+\AtBeginDocument{\setlength{\leftmargini}{18pt}\setlength{\leftmarginii}{18pt}}
+
+\hypersetup{pdftitle={Spring Data - Desarrollo de Software},pdfauthor={UTN FRSF}}
+
+% Colores de las tablas
+\definecolor{tbBorde}{HTML}{D3D9DD}
+\definecolor{tbCabecera}{HTML}{E7F2F6}
+\definecolor{tbVerde}{HTML}{ECF2EC}
+\definecolor{tbGris}{HTML}{F3EDED}
+\definecolor{tbAmarillo}{HTML}{FAF2DB}
+\definecolor{tbRosa}{HTML}{FDEBEB}
+\definecolor{tbLila}{HTML}{F5F3F6}
+\definecolor{tbTitulo}{HTML}{7F8C8D}
+\definecolor{tbFranja}{HTML}{F5F9F9}
+\definecolor{tbLinea}{HTML}{DDE5E5}
+
+% Tablas de anotaciones (diapositiva 25): \tablaanot{ancho1}{ancho2}{filas}
+\newcommand{\tablaanot}[3]{\begingroup\fontsize{7.1}{10.4}\selectfont
+  \setlength{\tabcolsep}{3pt}%
+  \arrayrulecolor{tbBorde}\arrayrulewidth=0.5pt
+  \begin{tabular}{|>{\raggedright\arraybackslash\vspace{1.2pt}}m{#1}<{\endgraf\vspace{1.2pt}}|>{\raggedright\arraybackslash\vspace{1.2pt}}m{#2}<{\endgraf\vspace{1.2pt}}|}
+  \hline #3
+  \end{tabular}\endgroup}
+\newcommand{\filaanot}[3]{\rowcolor{#1}\textbf{\textit{#2}} & #3 \\ \hline}
+
+\begin{document}
+
+% portada (nueva)
+\begin{utnfondo}
+  \utntitulo{0.045}{0.442}{Spring Data}
+  \utnsubtitulo{0.044}{0.630}{Desarrollo de Software}
+  \utnpic{spring-boot-logo}{0.660}{0.751}{0.300}
+\end{utnfondo}
+
+% 21
+\begin{utnfondo}
+  \utntitulo{0.045}{0.442}{Spring Data}
+  \utnpic{spring-boot-logo}{0.660}{0.751}{0.300}
+\end{utnfondo}
+
+% 22
+\begin{frame}{Spring Data}\relax
+\vinetasflecha
+\begingroup
+\setbeamerfont{itemize/enumerate body}{size=\fontsize{12.3}{15.2}\selectfont}
+\setbeamerfont{itemize/enumerate subbody}{size=\fontsize{11.1}{14.4}\selectfont}
+\begin{itemize}
+  \item\relax Proyecto del ecosistema de Spring
+  \item\relax Simplifica el acceso a bases de datos
+  \item\relax Provee abstracciones para diferentes tipos de BDD
+  \begin{itemize}
+    \item\relax Incluye modulos de JPA, MongoDB, Redis, Elasticsearch
+  \end{itemize}
+  \item\relax Reduce el código boilerplate CRUD
+\end{itemize}
+\vspace{15.2pt}
+\begin{itemize}
+  \item\relax JPA = Java Persistence API (ORM specification)
+  \item\relax JPA define un API para administrar la persistencia y realizar el mapeo entre el modelo de objetos y el modelo relacional.
+  \item\relax Transforma “automáticamente” y de manera transaccional, cada instancia de un objeto en una fila de la base de datos en la tabla asignada.
+\end{itemize}
+\endgroup
+\end{frame}
+
+% 23
+\begin{frame}{Spring Data}\relax
+\vinetasguion
+\begingroup
+\setbeamerfont{itemize/enumerate body}{size=\fontsize{13.2}{18.0}\selectfont}
+\setbeamerfont{itemize/enumerate subbody}{size=\fontsize{12.1}{16.5}\selectfont}
+{\fontsize{13.2}{18.0}\selectfont Que necesitamos para utilizarlo?\par}
+\begin{itemize}
+  \item\relax Definir las configuraciones para la conexión con la BDD
+  \begin{itemize}
+    \item\relax spring.datasource.url
+    \item\relax spring.datasource.username
+    \item\relax spring.datasource.password
+  \end{itemize}
+  \item\relax Definir nuestras entidades utilizando las anotaciones @Entity, @Id, @Table, @Column, etc.
+  \item\relax Crear un repository que extienda de JpaRepository
+  \item\relax Inyectar el repository en nuestro Service y utilizarlo
+\end{itemize}
+\endgroup
+\end{frame}
+
+% 24
+\begin{frame}{Configuración}\relax
+{\fontsize{13.2}{18.0}\selectfont Como configurar una base de datos en memoria (h2):\par}
+\utncode[style=properties,x=0.020,y=0.297,w=0.952,h=0.520,fs=7.88,lh=10.25,padx=32.3,pady=0.8,num=18.5]{application.properties}
+\utnnote[anchor=west]{0.054}{0.915}{{\fontsize{8.1}{9.7}\selectfont\color{ptGray}Para ingresar: }{\fontsize{7.1}{9.7}\selectfont\color{black}\textbf{\textit{localhost:8082/h2-console}}}}
+\end{frame}
+
+% 25
+\begin{frame}{Definir entidades}\relax
+\utnnote[anchor=north west]{0.019}{0.290}{\tablaanot{68.7pt}{86.9pt}{%
+\rowcolor{tbCabecera}\textcolor{tbTitulo}{\textbf{Annotation}} & \textcolor{tbTitulo}{\textbf{Purpose}} \\ \hline
+\filaanot{tbVerde}{@Entity}{Marks a class as a JPA entity}
+\filaanot{tbGris}{@Id}{Marks the primary key field of an entity}
+\filaanot{tbGris}{@GeneratedValue}{Specifies how the primary key value should be generated}
+\filaanot{tbAmarillo}{@Table}{Specifies the name of the database table that the entity is mapped to}
+\filaanot{tbAmarillo}{@Column}{Specifies the mapping of a field to a database column}}}
+\utnnote[anchor=north west]{0.530}{0.280}{\tablaanot{62pt}{89pt}{%
+\filaanot{tbRosa}{@OneToMany}{Defines a one-to-many relationship between two entities}
+\filaanot{tbRosa}{@ManyToOne}{Defines a many-to-one relationship between two entities}
+\filaanot{tbRosa}{@ManyToMany}{Defines a many-to-many relationship between two entities}
+\filaanot{tbLila}{@JoinTable}{Specifies the join table for a many-to-many relationship}
+\filaanot{tbLila}{@JoinColumn}{Specifies the join column for a many-to-one or one-to-one relationship}}}
+\end{frame}
+
+% 26
+\begin{frame}{Definir entidades}\relax
+\utncode[style=java,x=0.005,y=0.476,w=0.653,h=0.475,fs=5.73,lh=7.46,padx=20.6,pady=0.9,num=10.4,first=6,border=ptGray]{Publisher.java}
+\utncode[style=java,x=0.460,y=0.196,w=0.520,h=0.463,fs=5.31,lh=6.90,padx=18.5,pady=0.5,num=8.9,first=4,border=ptGray]{Book.java}
+\utnnote[anchor=north west]{0.707}{0.758}{\begin{minipage}[t]{0.252\paperwidth}\raggedright\fontsize{7.0}{8.2}\selectfont
+\enlacelargo{https://medium.com/javarevisited/spring-data-jpa-complete-guide-and-cheat-sheet-c8138577b71a}
+\end{minipage}}
+\end{frame}
+
+% 27
+\begin{frame}{Crear Repository}\relax
+\utncode[style=java,x=0.007,y=0.416,w=0.978,h=0.161,fs=7.98,lh=10.55,padx=27.8,pady=1.7,num=13.0,first=6]{BookRepository.java}
+\utnnote[anchor=west,text=ptGray,font=\fontsize{6.6}{7.9}\selectfont]{0.282}{0.322}{Entidad que gestiona el repository}
+\utnnote[anchor=west,text=ptGray,font=\fontsize{6.6}{7.9}\selectfont]{0.598}{0.750}{Tipo del ID de la entidad}
+\utnline[ptRed,line width=1.1pt,-{Triangle[length=4pt,width=4pt]}]{0.779}{0.463}{0.533}{0.338}
+\utnline[ptCallout,line width=1.1pt,-{Triangle[length=4pt,width=4pt]}]{0.865}{0.505}{0.722}{0.723}
+\utnpic[height=0.270\paperheight,keepaspectratio=false]{meme-so-easy}{0.027}{0.659}{0.221}
+\end{frame}
+
+% 28
+\begin{frame}{JpaRepository}\relax
+\vinetasguion
+\begingroup
+\setbeamerfont{itemize/enumerate body}{size=\fontsize{13.2}{18.0}\selectfont}
+\begin{itemize}
+  \item\relax JpaRepository provee por defectos varios métodos útiles listos para usar:
+\end{itemize}
+\endgroup
+\utnnote[anchor=north west]{0.086}{0.408}{\begingroup\fontsize{10.0}{12.0}\selectfont
+\setlength{\tabcolsep}{6pt}\renewcommand{\arraystretch}{1.2}\arrayrulecolor{tbLinea}\arrayrulewidth=0.5pt
+\begin{tabular}{|p{153pt}|p{140pt}|}
+\hline
+\rowcolor{tbFranja}\textbf{Method} & \textbf{Description} \\ \hline
+\code{\jt{T} \jm{save}\jp{(}\jt{T} \jv{entity}\jp{)}} & Insert or update an entity. \\ \hline
+\code{\jt{Optional}<\jt{T}> \jm{findById}\jp{(}\jt{ID} \jv{id}\jp{)}} & Find one by ID. \\ \hline
+\code{\jt{List}<\jt{T}> \jm{findAll}\jp{()}} & Get all entities. \\ \hline
+\code{\jk{void} \jm{deleteById}\jp{(}\jt{ID} \jv{id}\jp{)}} & Delete by ID. \\ \hline
+\code{\jk{void} \jm{delete}\jp{(}\jt{T} \jv{entity}\jp{)}} & Delete a specific entity. \\ \hline
+\code{\jk{long} \jm{count}\jp{()}} & Count total rows. \\ \hline
+\end{tabular}\endgroup}
+\end{frame}
+
+% 29
+\begin{frame}{JpaRepository: consultas derivadas}\relax
+\vinetasguion
+\begingroup
+\setbeamerfont{itemize/enumerate body}{size=\fontsize{11.1}{15.6}\selectfont}
+\begin{itemize}
+  \item\relax También podemos definir nuevos métodos sin tener que implementarlos (consultas derivadas)
+\end{itemize}
+\endgroup
+\utnnote[anchor=north west]{0.624}{0.270}{\begin{minipage}[t]{0.322\paperwidth}\raggedright\fontsize{6.9}{7.9}\selectfont
+\enlacelargo{https://docs.spring.io/spring-data/jpa/reference/jpa/query-methods.html}
+\end{minipage}}
+\utnnote[anchor=north west]{0.074}{0.354}{\begingroup\fontsize{6.9}{8.6}\selectfont
+\setlength{\tabcolsep}{2pt}%
+\arrayrulecolor{tbLinea}\arrayrulewidth=0.5pt
+\begin{tabular}{|>{\raggedright\arraybackslash\rule{0pt}{8pt}}p{63pt}<{\rule[-3pt]{0pt}{3pt}}|>{\raggedright\arraybackslash\rule{0pt}{8pt}}p{118.6pt}<{\rule[-3pt]{0pt}{3pt}}|>{\raggedright\arraybackslash\rule{0pt}{8pt}}p{119pt}<{\rule[-3pt]{0pt}{3pt}}|}
+\hline
+\textbf{Keyword} & \textbf{Sample} & \textbf{JPQL snippet} \\ \hline
+Distinct & \qr{findDistinctBy}Lastname\qb{And}Firstname & select distinct … where x.lastname = ?1 and x.firstname = ?2 \\ \hline
+\rowcolor{tbFranja}And & \qr{findBy}Lastname\qb{And}Firstname & … where x.lastname = ?1 and x.firstname = ?2 \\ \hline
+Or & \qr{findBy}Lastname\qb{Or}Firstname & … where x.lastname = ?1 or x.firstname = ?2 \\ \hline
+\rowcolor{tbFranja}Is, Equals & \qr{findBy}Firstname,\newline \qr{findBy}Firstname\qb{Is},\newline \qr{findBy}Firstname\qb{Equals} & … where x.firstname = ?1 \\ \hline
+Between & \qr{findBy}StartDate\qb{Between} & … where x.startDate between ?1 and ?2 \\ \hline
+\rowcolor{tbFranja}LessThan & \qr{findBy}Age\qb{LessThan} & … where x.age < ?1 \\ \hline
+LessThanEqual & \qr{findBy}Age\qb{LessThanEqual} & … where x.age <= ?1 \\ \hline
+\rowcolor{tbFranja}GreaterThan & \qr{findBy}Age\qb{GreaterThan} & … where x.age > ?1 \\ \hline
+GreaterThanEqual & \qr{findBy}Age\qb{GreaterThanEqual} & … where x.age >= ?1 \\ \hline
+\end{tabular}\endgroup}
+\end{frame}
+
+% 30
+\begin{frame}{JpaRepository: consultas derivadas}\relax
+{\fontsize{13.2}{18.0}\selectfont Ejemplo:\par}
+\utncode[style=java,x=0.025,y=0.354,w=0.942,h=0.292,fs=6.67,lh=8.74,padx=25.6,pady=0.3,num=13.4,first=10]{BookRepositoryConsultas.java}
+\end{frame}
+
+% 31
+\begin{frame}{JpaRepository: JPQL}\relax
+\begingroup
+\setbeamerfont{itemize/enumerate body}{size=\fontsize{13.2}{18.0}\selectfont}
+{\fontsize{13.2}{18.0}\selectfont Y si necesitamos armar una consulta compleja? \flecha{} JPQL\par}
+\vspace{18pt}
+\begin{itemize}
+  \item\relax Java Persistence Query Language (JPQL), es un lenguaje de consultas portable diseñado para combinar la sintaxis simple y la potencia semántica de SQL, con la expresividad de las expresiones orientadas a objetos.
+  \item\relax JPQL NO ES SQL: Es un lenguaje de consultas de ENTIDADES.
+  \item\relax \enlacelargo{https://docs.spring.io/spring-data/jpa/reference/jpa/query-methods.html\#jpa.query-methods.at-query}
+\end{itemize}
+\endgroup
+\end{frame}
+
+% 32
+\begin{frame}{JPQL - Ejemplo}\relax
+\utncode[style=java,x=0.017,y=0.362,w=0.967,h=0.351,fs=4.83,lh=6.31,padx=18.6,pady=0.3,num=10.0,first=10]{BookRepositoryJpql.java}
+\utnrect{ptFrame}{1.13}{0.0755}{0.5663}{0.9048}{0.1261}
+\end{frame}
+
+% 33
+\begin{frame}{Ejercicio}\relax
+\begingroup
+\setbeamerfont{itemize/enumerate body}{size=\fontsize{13.2}{18.0}\selectfont}
+{\fontsize{13.2}{18.0}\selectfont El cliente que le ha solicitado el API de libros ha cambiado de idea y ahora desea almacenar sus datos en una base de datos en memoria. Para esto:\par}
+\begin{itemize}
+  \item\relax Incorpora H2 en tu proyecto
+  \item\relax Reemplaza el Dao por el nuevo repository
+  \item\relax Prueba tus endpoints y verifica en la consola de h2 que los cambios impactan
+  \item\relax Faltan dependencias? \flecha{} \enlace{http://google.com}{google.com} o \enlace{http://chatgpt.com}{chatgpt.com} o \enlace{http://gemini.google.com}{gemini.google.com} o ….
+  \item\relax Una ayuda: \textbf{spring.jpa.hibernate.ddl-auto}
+\end{itemize}
+\endgroup
+\end{frame}
+
+% 34
+\begin{frame}{Lecturas interesantes (pueden servir para el TP)}\relax
+\begingroup
+\setbeamerfont{itemize/enumerate body}{size=\fontsize{11.0}{13.4}\selectfont}
+\setbeamerfont{itemize/enumerate subbody}{size=\fontsize{10.0}{11.8}\selectfont}
+\begin{itemize}
+  \item\relax Exception handlers (“manejadores” de excepciones) globales
+  \begin{itemize}
+    \item\relax \enlacelargo{https://www.arquitecturajava.com/controlleradvice-en-spring-boot-manejo-global-de-errores/}
+  \end{itemize}
+  \item\relax Validaciones de datos con anotaciones
+  \begin{itemize}
+    \item\relax \enlacelargo{https://medium.com/@himani.prasad016/validations-in-spring-boot-e9948aa6286b}
+  \end{itemize}
+  \item\relax Controller vs RestController
+  \begin{itemize}
+    \item\relax \enlacelargo{https://medium.com/@roshanfarakate/understanding-controller-and-restcontroller-in-spring-boot-9e46687e6a23}
+  \end{itemize}
+  \item\relax Tests de integración en SpringBoot
+  \begin{itemize}
+    \item\relax \enlacelargo{https://spring.io/guides/gs/testing-web}
+  \end{itemize}
+  \item\relax La anotación @Transactional
+  \begin{itemize}
+    \item\relax \enlacelargo{https://docs.spring.io/spring-framework/reference/data-access/transaction/declarative/annotations.html}
+  \end{itemize}
+  \item\relax Como hacer peticiones HTTP desde Spring Boot
+  \begin{itemize}
+    \item\relax \enlacelargo{https://docs.spring.io/spring-framework/reference/integration/rest-clients.html}
+  \end{itemize}
+\end{itemize}
+\endgroup
+\end{frame}
+
+\end{document}
