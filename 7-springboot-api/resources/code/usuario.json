@@ -1,0 +1,14 @@
+{
+   "id": 1,
+   "name": "Tomas Chort",
+   "email": "julio.peiretti@mimail.com",
+   "isActive": true,
+   "age": 25,
+   "skills": ["Java", "Spring Boot", "Sleeping"],
+   "address": {
+     "street": "Av. Siempre Viva",
+     "number": 742,
+     "city": "Springfield",
+     "country": "Argentina"
+   }
+ }

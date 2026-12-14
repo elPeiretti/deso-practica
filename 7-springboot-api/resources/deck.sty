@@ -1,0 +1,229 @@
+% Macros y estilos propios de la presentacion de Spring Boot (API REST):
+% resaltado de codigo Java/JSON (listings, colores del editor claro con corchetes
+% coloreados por nivel), vinetas con flecha, cajas y lineas posicionadas.
+% El tema compartido esta en beamerthemeUTN.sty.
+\ProvidesPackage{deck}[2026/12/02 Macros de la presentacion de Spring Boot]
+
+\RequirePackage{array}
+\RequirePackage{listings}
+\RequirePackage[normalem]{ulem}
+\RequirePackage{ragged2e}
+\usetikzlibrary{arrows.meta}
+
+% --- Colores ----------------------------------------------------------------
+\definecolor{utnOrange}{HTML}{F16528}
+\definecolor{springGreen}{HTML}{6DB33F}  % verde de Spring
+\definecolor{ptRed}{HTML}{E50000}        % llamadas en rojo
+\definecolor{ptGray}{HTML}{666666}
+\definecolor{lstGray}{HTML}{6E7681}
+% Diagrama de capas (colores de draw.io)
+\definecolor{lyBg}{HTML}{E6E6E6}
+\definecolor{lyText}{HTML}{333333}
+\definecolor{lyRed}{HTML}{F8CECC}\definecolor{lyRedD}{HTML}{B85450}
+\definecolor{lyBlue}{HTML}{DAE8FC}\definecolor{lyBlueD}{HTML}{6C8EBF}
+\definecolor{lyYellow}{HTML}{FFF2CC}\definecolor{lyYellowD}{HTML}{D6B656}
+
+% El texto original ya trae comillas y guiones tipograficos: se usa la familia sin
+% ligaduras TeX (\utnplain) como fuente por defecto, para que " ' ` -- y << se
+% muestren tal cual (la del tema aplica ligaduras TeX).
+\makeatletter
+\begingroup\utnplain\xdef\utn@plainfam{\f@family}\endgroup
+\renewcommand{\sfdefault}{\utn@plainfam}
+\renewcommand{\rmdefault}{\utn@plainfam}
+\makeatother
+
+% --- Texto con formato --------------------------------------------------------
+\newcommand{\red}[1]{\textcolor{ptRed}{#1}}
+\newcommand{\green}[1]{\textcolor{springGreen}{#1}}
+
+% Codigo en linea: DejaVu Sans Mono es mas ancha que Consolas, se reduce un poco
+\renewcommand{\code}[1]{{\ttfamily\addfontfeature{Scale=0.83}#1}}
+% Sin cortes de palabra (el texto original no los tiene)
+\hyphenpenalty=10000 \exhyphenpenalty=10000
+
+% Vinetas un poco mas grandes, como en la plantilla original
+\setbeamertemplate{itemize item}{\scalebox{1.3}{$\bullet$}}
+
+% Flecha gruesa (Roboto no la incluye)
+\newfontfamily\utnsymbols{DejaVu Sans}
+\newcommand{\flechag}{{\utnsymbols\char"2794}}
+% Lista con flechas como vinetas (\begin{flechas} ... \end{flechas})
+\newenvironment{flechas}
+  {\setbeamertemplate{itemize item}{\flechag}\begin{itemize}}
+  {\end{itemize}}
+
+% Sin separacion extra entre items ni antes/despues de las listas: en la plantilla
+% original los parrafos solo se separan por el interlineado. (Beamer fija \itemsep
+% y \topsep en \@listI..\@listiii despues de la plantilla "body begin".)
+\makeatletter
+\def\@listI{\leftmargin\leftmargini\topsep\z@\parsep\z@\partopsep\z@\itemsep\z@}
+\let\@listi\@listI
+\def\@listii{\leftmargin\leftmarginii\topsep\z@\parsep\z@\partopsep\z@\itemsep\z@}
+\def\@listiii{\leftmargin\leftmarginiii\topsep\z@\parsep\z@\partopsep\z@\itemsep\z@}
+\makeatother
+
+% Espacio antes del primer parrafo del cuerpo (5.2pt en el original)
+\newcommand{\espacioantes}{\vspace*{2.6pt}}
+% Parrafo sin vineta con la letra del cuerpo
+\newcommand{\parrafo}[1]{{\fontsize{13.2}{18}\selectfont #1\par}}
+% \itemguion{x del guion}{x del texto}{texto}: item con guion y sangria francesa
+\newcommand{\itemguion}[3]{\par\hangindent=#2\hangafter=1\noindent
+  \makebox[#2][l]{\hspace{#1}-}#3\par}
+
+% --- Diapositivas de seccion (fondo azul oscuro) ------------------------------
+% \begin{utnfondo} ... \end{utnfondo}: diapositiva sin cabecera con fondo azul
+\newenvironment{utnfondo}
+  {\begingroup\setbeamercolor{background canvas}{bg=utnNavy}\begin{frame}[plain]}
+  {\end{frame}\endgroup}
+
+% Titulo grande en Merriweather (ancla en la linea base)
+\newcommand{\utntitulo}[4][white]{% [color]{x}{y}{texto}
+  \utnnote[anchor=base west,text=#1,font=\utnserif\fontsize{51}{56}\selectfont]{#2}{#3}{#4}}
+\newcommand{\utnsubtitulo}[3]{% {x}{y}{texto}
+  \utnnote[anchor=west,text=utnOrange,font=\fontsize{15.2}{18}\selectfont]{#1}{#2}{#3}}
+
+% --- Codigo -------------------------------------------------------------------
+% Corchetes coloreados por nivel de anidamiento, como en el editor:
+% nivel 1 azul, nivel 2 verde, nivel 3 marron (y se repite).
+\definecolor{brk1}{HTML}{0431FA}
+\definecolor{brk2}{HTML}{319331}
+\definecolor{brk3}{HTML}{7B3814}
+\newcount\utnbrk
+\newcommand{\utnbrkopen}[1]{\global\advance\utnbrk 1
+  \ifnum\utnbrk>3 \global\utnbrk=1 \fi\textcolor{brk\the\utnbrk}{#1}}
+\newcommand{\utnbrkclose}[1]{\ifnum\utnbrk<1 \global\utnbrk=3 \fi
+  \textcolor{brk\the\utnbrk}{#1}\global\advance\utnbrk -1 }
+% Colores del editor claro (VS Code)
+\definecolor{vsText}{HTML}{3B3B3B}
+\definecolor{vsKeyword}{HTML}{0000FF}
+\definecolor{vsControl}{HTML}{AF00DB}
+\definecolor{vsType}{HTML}{267F99}
+\definecolor{vsFunc}{HTML}{795E26}
+\definecolor{vsVar}{HTML}{001080}
+\definecolor{vsString}{HTML}{A31515}
+\definecolor{vsComment}{HTML}{008000}
+\definecolor{vsNumber}{HTML}{098658}
+\definecolor{vsKey}{HTML}{0451A5}
+
+\lstdefinelanguage{JavaX}{
+  sensitive=true,
+  alsoletter={@},
+  morekeywords=[1]{public,private,class,static,null,false,true,new},
+  morekeywords=[2]{if,else,return},
+  morekeywords=[3]{ResponseEntity,UserDto,Long,User,String,List,Address,Book,
+    long,int,boolean,double,
+    @PostMapping,@PathVariable,@RequestParam,@RequestBody},
+  morekeywords=[4]{updateUser,getName,isEmpty,status,body,update,ok},
+  morekeywords=[5]{id,active,user,userService,required,defaultValue,HttpStatus,BAD_REQUEST,
+    name,email,isActive,age,skills,address,street,number,city,country,title,author,price},
+  morecomment=[l]{//},
+  morestring=[b]",
+}
+
+% En JSON las claves (antes de ":") van en azul y los valores de texto en rojo
+\lstdefinelanguage{JSONx}{
+  sensitive=true,
+  morekeywords=[1]{true,false,null},
+  morestring=[b]",
+}
+
+\lstset{showstringspaces=false,columns=fixed,keepspaces=true,
+  tabsize=4,aboveskip=0pt,belowskip=0pt,xleftmargin=0pt,resetmargins=true,
+  upquote=true,extendedchars=true}
+
+\lstdefinestyle{vsjava}{
+  language=JavaX,basicstyle=\color{vsText},
+  keywordstyle=[1]\color{vsKeyword},
+  keywordstyle=[2]\color{vsControl},
+  keywordstyle=[3]\color{vsType},
+  keywordstyle=[4]\color{vsFunc},
+  keywordstyle=[5]\color{vsVar},
+  stringstyle=\color{vsString},
+  commentstyle=\color{vsComment},
+  numbers=left,numberstyle=\color{lstGray},
+  literate=*{(}{{\utnbrkopen{(}}}1 {)}{{\utnbrkclose{)}}}1
+    {[}{{\utnbrkopen{[}}}1 {]}{{\utnbrkclose{]}}}1
+    {\{}{{\utnbrkopen{\{}}}1 {\}}{{\utnbrkclose{\}}}}1}
+% Ídem sin numeros de linea
+\lstdefinestyle{vsjavasin}{style=vsjava,numbers=none}
+
+\lstdefinestyle{vsjson}{
+  language=JSONx,basicstyle=\color{vsText},
+  keywordstyle=[1]\color{vsKeyword},
+  stringstyle=\color{vsString},
+  numbers=left,numberstyle=\color{lstGray},
+  literate=*{0}{{\textcolor{vsNumber}{0}}}1 {1}{{\textcolor{vsNumber}{1}}}1
+    {2}{{\textcolor{vsNumber}{2}}}1 {3}{{\textcolor{vsNumber}{3}}}1
+    {4}{{\textcolor{vsNumber}{4}}}1 {5}{{\textcolor{vsNumber}{5}}}1
+    {6}{{\textcolor{vsNumber}{6}}}1 {7}{{\textcolor{vsNumber}{7}}}1
+    {8}{{\textcolor{vsNumber}{8}}}1 {9}{{\textcolor{vsNumber}{9}}}1
+    {"id":}{{\textcolor{vsKey}{"id"}:}}5
+    {"name":}{{\textcolor{vsKey}{"name"}:}}7
+    {"email":}{{\textcolor{vsKey}{"email"}:}}8
+    {"isActive":}{{\textcolor{vsKey}{"isActive"}:}}{11}
+    {"age":}{{\textcolor{vsKey}{"age"}:}}6
+    {"skills":}{{\textcolor{vsKey}{"skills"}:}}9
+    {"address":}{{\textcolor{vsKey}{"address"}:}}{10}
+    {"street":}{{\textcolor{vsKey}{"street"}:}}9
+    {"number":}{{\textcolor{vsKey}{"number"}:}}9
+    {"city":}{{\textcolor{vsKey}{"city"}:}}7
+    {"country":}{{\textcolor{vsKey}{"country"}:}}{10}
+    {"values":}{{\textcolor{vsKey}{"values"}:}}9
+    {"first":}{{\textcolor{vsKey}{"first"}:}}8
+    {"second":}{{\textcolor{vsKey}{"second"}:}}9
+    {"results":}{{\textcolor{vsKey}{"results"}:}}{10}
+    {(}{{\utnbrkopen{(}}}1 {)}{{\utnbrkclose{)}}}1
+    {[}{{\utnbrkopen{[}}}1 {]}{{\utnbrkclose{]}}}1
+    {\{}{{\utnbrkopen{\{}}}1 {\}}{{\utnbrkclose{\}}}}1}
+
+% \utncode[claves]{archivo}  -- bloque de codigo posicionado con fracciones de la
+% diapositiva (x, y, w, h) y medidas en puntos (letra, interlineado, margenes).
+% Claves: style, x, y, w, h, bg (HTML), fs, lh, padx, pady, num (distancia desde el
+% borde izquierdo hasta el borde derecho de los numeros de linea), first, depth
+% (nivel de corchetes en el que empieza el fragmento).
+\pgfkeys{/utncode/.cd,
+  style/.store in=\ucStyle, x/.store in=\ucX, y/.store in=\ucY,
+  w/.store in=\ucW, h/.store in=\ucH, bg/.store in=\ucBg,
+  fs/.store in=\ucFS, lh/.store in=\ucLH,
+  padx/.store in=\ucPadX, pady/.store in=\ucPadY,
+  num/.store in=\ucNum, first/.store in=\ucFirst, depth/.store in=\ucDepth}
+\newcommand{\utncode}[2][]{%
+  \begingroup
+  \pgfkeys{/utncode/.cd,first=1,num=0,depth=0,#1}%
+  \global\utnbrk=\ucDepth\relax
+  \definecolor{ucbg}{HTML}{\ucBg}%
+  \begin{tikzpicture}[remember picture,overlay]
+    \fill[ucbg] ($(current page.north west)+(\ucX\paperwidth,-\ucY\paperheight)$)
+      rectangle +(\ucW\paperwidth,-\ucH\paperheight);
+    \clip ($(current page.north west)+(\ucX\paperwidth,-\ucY\paperheight)$)
+      rectangle +(\ucW\paperwidth,-\ucH\paperheight);
+    \node[anchor=north west,inner sep=0] at
+      ($(current page.north west)+(\ucX\paperwidth+\ucPadX pt,-\ucY\paperheight-\ucPadY pt)$) {%
+      \begin{minipage}{\dimexpr\ucW\paperwidth-\ucPadX pt\relax}
+        \ttfamily\fontsize{\ucFS}{\ucLH}\selectfont
+        \lstinputlisting[style=\ucStyle,firstnumber=\ucFirst,
+          numbersep=\dimexpr\ucPadX pt-\ucNum pt\relax]{resources/code/#2}%
+      \end{minipage}};
+  \end{tikzpicture}%
+  \endgroup}
+
+% \utnrect{color}{grosor}{x}{y}{w}{h}: rectangulo sin relleno (resaltados, marcos)
+\newcommand{\utnrect}[6]{%
+  \begin{tikzpicture}[remember picture,overlay]
+    \draw[#1,line width=#2pt] ($(current page.north west)+(#3\paperwidth,-#4\paperheight)$)
+      rectangle +(#5\paperwidth,-#6\paperheight);
+  \end{tikzpicture}}
+
+% \utnfill{color}{x}{y}{w}{h}: rectangulo relleno sin borde (tapa parte de una imagen)
+\newcommand{\utnfill}[5]{%
+  \begin{tikzpicture}[remember picture,overlay]
+    \fill[#1] ($(current page.north west)+(#2\paperwidth,-#3\paperheight)$)
+      rectangle +(#4\paperwidth,-#5\paperheight);
+  \end{tikzpicture}}
+
+% \utnline[opciones]{x1}{y1}{x2}{y2}: linea (o flecha) entre dos puntos
+\newcommand{\utnline}[5][]{%
+  \begin{tikzpicture}[remember picture,overlay]
+    \draw[#1] ($(current page.north west)+(#2\paperwidth,-#3\paperheight)$) --
+              ($(current page.north west)+(#4\paperwidth,-#5\paperheight)$);
+  \end{tikzpicture}}
