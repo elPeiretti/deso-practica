@@ -1,0 +1,201 @@
+% Macros y estilos propios de la presentacion de NextJS:
+% resaltado de codigo JSX/TSX (listings), diapositivas de seccion y de ejercicio,
+% y texto con formato. El tema compartido esta en beamerthemeUTN.sty.
+\ProvidesPackage{deck}[2026/12/02 Macros de la presentacion de NextJS]
+
+\RequirePackage{array}
+\RequirePackage{listings}
+\RequirePackage[normalem]{ulem}
+
+% --- Colores ----------------------------------------------------------------
+\definecolor{utnOrange}{HTML}{FF9900}   % subtitulo de portada
+\definecolor{reactBlue}{HTML}{149ECA}   % titulos de ejercicio (azul de React)
+\definecolor{nextOrange}{HTML}{CC7832}  % ejercicio de NextJS
+\definecolor{ejemploBg}{HTML}{343C4E}   % fondo de las diapositivas "Ejemplo"
+
+% El texto original ya trae comillas y guiones tipograficos: se usa la familia sin
+% ligaduras TeX (\utnplain) como fuente por defecto, para que " ' ` -- y << se
+% muestren tal cual (la del tema aplica ligaduras TeX).
+\makeatletter
+\begingroup\utnplain\xdef\utn@plainfam{\f@family}\endgroup
+\renewcommand{\sfdefault}{\utn@plainfam}
+\renewcommand{\rmdefault}{\utn@plainfam}
+\makeatother
+
+% --- Texto con formato --------------------------------------------------------
+\newcommand{\red}[1]{\textcolor{utnRed}{#1}}
+% Codigo en linea: DejaVu Sans Mono es mas ancha que Consolas, se reduce un poco
+\renewcommand{\code}[1]{{\ttfamily\addfontfeature{Scale=0.83}#1}}
+% Sin cortes de palabra (el texto original no los tiene)
+\hyphenpenalty=10000 \exhyphenpenalty=10000
+
+% Vinetas un poco mas grandes, como en la plantilla original
+\setbeamertemplate{itemize item}{\scalebox{1.3}{$\bullet$}}
+% Vinetas de tercer nivel (cuadrado chico, como en la plantilla original)
+\setbeamertemplate{itemize subsubitem}{\tiny$\blacksquare$}
+\setbeamercolor{itemize subsubitem}{fg=utnText}
+
+% \utnfuente{tam}{interl}{tam sub}{interl sub}: tamanos de las listas de una diapositiva
+% (los del original con su autoajuste, escalados a Beamer)
+\newcommand{\utnfuente}[4]{%
+  \setbeamerfont{itemize/enumerate body}{size=\fontsize{#1}{#2}\selectfont}%
+  \setbeamerfont{itemize/enumerate subbody}{size=\fontsize{#3}{#4}\selectfont}%
+  \setbeamerfont{itemize/enumerate subsubbody}{size=\fontsize{#3}{#4}\selectfont}%
+  \fontsize{#1}{#2}\selectfont}
+
+% Flechas (Roboto no las incluye)
+\newfontfamily\utnsymbols{DejaVu Sans}
+\newcommand{\flecha}{{\utnsymbols\char"2192}}
+
+% --- Diapositivas de seccion (fondo azul oscuro) ------------------------------
+% \begin{utnfondo}...\end{utnfondo}: diapositiva sin cabecera con fondo azul
+\newenvironment{utnfondo}[1][utnNavy]
+  {\begingroup\setbeamercolor{background canvas}{bg=#1}\begin{frame}[plain]}
+  {\end{frame}\endgroup}
+
+% Titulo grande en Merriweather (ancla en la linea base)
+\newcommand{\utntitulo}[4][white]{% [color]{x}{y}{texto}
+  \utnnote[anchor=base west,text=#1,font=\utnserif\fontsize{51}{56}\selectfont]{#2}{#3}{#4}}
+\newcommand{\utnsubtitulo}[3]{% {x}{y}{texto}
+  \utnnote[anchor=west,text=utnOrange,font=\fontsize{15.2}{18}\selectfont]{#1}{#2}{#3}}
+
+% Portada (y "Vuelta a NextJS"): subtitulo naranja y logo de Next.js abajo a la derecha
+\newcommand{\utnportadanext}[1]{%
+  \begin{utnfondo}
+    #1%
+    \utnsubtitulo{0.044}{0.627}{Desarrollo de Software}
+    \utnpic[height=0.311\paperheight,keepaspectratio=false]{nextjs-logo}{0.635}{0.667}{0.349}
+  \end{utnfondo}}
+
+% Diapositiva "Ejemplo" (fondo azul con una imagen abajo a la derecha)
+% \utnejemplo{imagen}{x}{y}{ancho}{alto}
+\newcommand{\utnejemplo}[5]{%
+  \begin{utnfondo}[ejemploBg]
+    \utnnote[anchor=base west,text=white,font=\utnserif\fontsize{50}{55}\selectfont]{0.045}{0.372}{Ejemplo}
+    \utnpic[height=#5\paperheight,keepaspectratio=false]{#1}{#2}{#3}{#4}
+  \end{utnfondo}}
+
+% Diapositiva de ejercicio: \utnejercicio{color}{titulo}{enunciado}{nota}
+\newcommand{\utnejercicio}[4]{%
+  \begin{utnfondo}
+    \utntitulo[#1]{0.045}{0.275}{#2}
+    \utnnote[anchor=north west,align=justify,text width=.93\paperwidth,text=white,
+      font=\fontsize{10.8}{14.4}\selectfont]{0.044}{0.410}{#3}
+    \utnnote[anchor=north west,align=justify,text width=.935\paperwidth,text=white,
+      font=\fontsize{10.8}{14.4}\selectfont]{0.027}{0.718}{#4}
+  \end{utnfondo}}
+
+% --- Codigo -------------------------------------------------------------------
+% JavaScript con JSX. Las etiquetas se resaltan con "literate" (ver estilos), para
+% que las mismas palabras dentro del texto (p. ej. "button") queden sin color.
+\lstdefinelanguage{JSX}{
+  morekeywords=[1]{function,return,const,let,export,default,async,await,import,from,type},
+  sensitive=true,
+  morecomment=[l]{//},
+  morecomment=[s]{/*}{*/},
+  morestring=[b]",
+}
+
+\lstset{language=JSX,showstringspaces=false,columns=fixed,keepspaces=true,
+  tabsize=2,aboveskip=0pt,belowskip=0pt,xleftmargin=0pt,resetmargins=true,
+  upquote=false,extendedchars=true}
+
+% Tema One Dark (capturas del editor en las diapositivas de React)
+\definecolor{odText}{HTML}{ABB2BF}
+\definecolor{odPurple}{HTML}{C678DD}
+\definecolor{odBlue}{HTML}{61AFEF}
+\definecolor{odRed}{HTML}{E06C75}
+\definecolor{odYellow}{HTML}{E5C07B}
+\definecolor{odOrange}{HTML}{D19A66}
+\definecolor{odGreen}{HTML}{98C379}
+\definecolor{odCyan}{HTML}{56B6C2}
+\definecolor{odComment}{HTML}{7F848E}
+\newcommand{\odtag}[1]{\textcolor{odRed}{#1}}
+\newcommand{\odcomp}[1]{\textcolor{odYellow}{#1}}
+\lstdefinestyle{onedark}{
+  basicstyle=\color{odText},
+  keywordstyle=[1]\color{odPurple},
+  stringstyle=\color{odGreen},
+  commentstyle=\color{odComment}\itshape,
+  emph={[1]MyButton,MyApp,AboutPage,UserProfile,formatName,map,useState,setCount,
+    handleClick,Padre,setNombre,Saludo,Usuarios,setUsuarios,useEffect,cargarDatos,
+    fetch,json,ErrorMessage,FancyBorder},
+  emphstyle={[1]\color{odBlue}},
+  emph={[2]firstName,lastName,nombre,children,color,id,name,e},
+  emphstyle={[2]\color{odRed}},
+  emph={[3]count,resto,elem,element,usuarios,res,data},
+  emphstyle={[3]\color{odYellow}},
+  emph={[4]user,message,props,u},
+  emphstyle={[4]\color{odRed}\itshape},
+  emph={[5]onClick,onChange,className,key,value},
+  emphstyle={[5]\color{odOrange}\itshape},
+  literate={=>}{{\textcolor{odCyan}{=>}}}2 {=}{{\textcolor{odCyan}{=}}}1
+    {+}{{\textcolor{odCyan}{+}}}1
+    {(0)}{{(\textcolor{odOrange}{0})}}3 {1)}{{\textcolor{odOrange}{1})}}2
+    {<button}{{<\odtag{button}}}7 {</button}{{</\odtag{button}}}8
+    {<div}{{<\odtag{div}}}4 {</div}{{</\odtag{div}}}5
+    {<h1}{{<\odtag{h1}}}3 {</h1}{{</\odtag{h1}}}4
+    {<p>}{{<\odtag{p}>}}3 {</p>}{{</\odtag{p}>}}4
+    {<br}{{<\odtag{br}}}3
+    {<ul}{{<\odtag{ul}}}3 {</ul}{{</\odtag{ul}}}4
+    {<li}{{<\odtag{li}}}3 {</li}{{</\odtag{li}}}4
+    {<input}{{<\odtag{input}}}6
+    {<MyButton}{{<\odcomp{MyButton}}}9
+    {<Saludo}{{<\odcomp{Saludo}}}7
+    {<Message}{{<\odcomp{Message}}}8}
+
+% Documentacion de Next.js (fondo claro)
+\lstdefinestyle{nextdocs}{
+  basicstyle=\color[HTML]{171717},
+  keywordstyle=[1]\color[HTML]{B52459},
+  stringstyle=\color[HTML]{256F33},
+  morestring=[b]',
+  emph={[1]Home,href},emphstyle={[1]\color[HTML]{6D1DB4}},
+  literate={<ul}{{<\textcolor[HTML]{005DD0}{ul}}}3 {</ul}{{</\textcolor[HTML]{005DD0}{ul}}}4
+    {<li}{{<\textcolor[HTML]{005DD0}{li}}}3 {</li}{{</\textcolor[HTML]{005DD0}{li}}}4
+    {<Link}{{<\textcolor[HTML]{005DD0}{Link}}}5 {</Link}{{</\textcolor[HTML]{005DD0}{Link}}}6}
+
+% Cuadros de texto con codigo sin resaltar (solo los comentarios en verde)
+\lstdefinestyle{vsplano}{
+  basicstyle=\color[HTML]{D4D4D4},
+  keywordstyle=[1]{},
+  stringstyle={},
+  morestring=[b]',
+  commentstyle=\color[HTML]{6A9955}}
+
+% Terminal (comandos de npm)
+\lstdefinelanguage{Terminal}{morekeywords={npm,cd},sensitive=true}
+\lstdefinestyle{terminal}{language=Terminal,
+  basicstyle=\color[HTML]{9BE963},
+  keywordstyle=\color[HTML]{57B8FF}}
+
+% \utncode[claves]{archivo}  -- bloque de codigo posicionado con fracciones de la
+% diapositiva (x, y, w, h) y medidas en puntos (letra, interlineado, margenes).
+% Claves: style, x, y, w, h, bg (HTML), fs, lh, padx, pady.
+\pgfkeys{/utncode/.cd,
+  style/.store in=\ucStyle, x/.store in=\ucX, y/.store in=\ucY,
+  w/.store in=\ucW, h/.store in=\ucH, bg/.store in=\ucBg,
+  fs/.store in=\ucFS, lh/.store in=\ucLH,
+  padx/.store in=\ucPadX, pady/.store in=\ucPadY}
+\newcommand{\utncode}[2][]{%
+  \begingroup
+  \pgfkeys{/utncode/.cd,padx=4,pady=3,#1}%
+  \definecolor{ucbg}{HTML}{\ucBg}%
+  \begin{tikzpicture}[remember picture,overlay]
+    \fill[ucbg] ($(current page.north west)+(\ucX\paperwidth,-\ucY\paperheight)$)
+      rectangle +(\ucW\paperwidth,-\ucH\paperheight);
+    \node[anchor=north west,inner sep=0] at
+      ($(current page.north west)+(\ucX\paperwidth+\ucPadX pt,-\ucY\paperheight-\ucPadY pt)$) {%
+      \begin{minipage}{\dimexpr\ucW\paperwidth-\ucPadX pt\relax}
+        \ttfamily\fontsize{\ucFS}{\ucLH}\selectfont
+        \lstinputlisting[style=\ucStyle]{resources/code/#2}%
+      \end{minipage}};
+  \end{tikzpicture}%
+  \endgroup}
+
+% \utnrect{color}{grosor}{x}{y}{w}{h}: rectangulo sin relleno (resaltados, marcos)
+\newcommand{\utnrect}[6]{%
+  \begin{tikzpicture}[remember picture,overlay]
+    \draw[#1,line width=#2pt] ($(current page.north west)+(#3\paperwidth,-#4\paperheight)$)
+      rectangle +(#5\paperwidth,-#6\paperheight);
+  \end{tikzpicture}}
